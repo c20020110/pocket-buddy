@@ -2614,3 +2614,22 @@ select {
 .budget-bar {
   display: none !important;
 }
+
+/* 中英文切換按鈕 */
+.language-toggle {
+  background: #f8f0df;
+  border: 1px dashed #b9a181;
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: #80604a;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #d3c0a2;
+  transition: 0.2s;
+}
+
+.language-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}

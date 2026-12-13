@@ -1,3 +1,7 @@
+// ===== Pocket Buddy 語言設定 =====
+
+let currentLanguage =
+  localStorage.getItem("pocketBuddyLanguage") || "zh";
 
 
 // ===== Pocket Buddy 頁面切換 =====
@@ -365,165 +369,151 @@ incomeType.classList.remove("active");
   alert("紀錄已成功儲存！♡");
 });
 
+
 // 顯示所有紀錄
 function renderRecords() {
+  const isEnglish = currentLanguage === "en";
+
   recordList.replaceChildren();
 
-if (records.length === 0) {
-  const emptyMessage = document.createElement("p");
-  emptyMessage.textContent = "目前還沒有紀錄 ♡";
-  recordList.appendChild(emptyMessage);
-}
+  if (records.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = isEnglish
+      ? "No records yet ♡"
+      : "目前還沒有紀錄 ♡";
+
+    recordList.appendChild(emptyMessage);
+  }
+
+  // 分類中英文對照
+  const categoryNames = {
+    "飲食": "Food",
+    "交通": "Transportation",
+    "購物": "Shopping",
+    "娛樂": "Entertainment",
+    "生活用品": "Daily Essentials",
+    "學習": "Education",
+    "其他": "Others"
+  };
+
+  // 篩選本月紀錄
+  const monthlyRecords = records.filter((record) =>
+    record.date.startsWith(selectedMonth)
+  );
+
   // 新的紀錄顯示在最上面
-const monthlyRecords = records.filter((record) =>
-  record.date.startsWith(selectedMonth)
-);
+  const sortedRecords = [...monthlyRecords].sort((a, b) =>
+    b.date.localeCompare(a.date) || b.id - a.id
+  );
 
-const sortedRecords = [...monthlyRecords].sort((a, b) =>
-  b.date.localeCompare(a.date) || b.id - a.id
-);
+  sortedRecords.forEach((record) => {
+    const item = document.createElement("div");
+    item.className = "record-item";
 
- 
-sortedRecords.forEach((record) => {
-  const item = document.createElement("div");
-  item.className = "record-item";
+    const info = document.createElement("div");
 
-  const info = document.createElement("div");
+    // 分類名稱
+    const title = document.createElement("strong");
+    title.textContent = isEnglish
+      ? (categoryNames[record.category] || record.category)
+      : record.category;
 
-  const title = document.createElement("strong");
-  title.textContent = record.category;
+    // 日期與備註
+    const detail = document.createElement("p");
+    detail.textContent =
+      `${record.date}${record.note ? " · " + record.note : ""}`;
 
-  const detail = document.createElement("p");
-  detail.textContent =
-    `${record.date}${record.note ? " · " + record.note : ""}`;
+    info.appendChild(title);
+    info.appendChild(detail);
 
-  info.appendChild(title);
-  info.appendChild(detail);
+    // 金額
+    const amount = document.createElement("strong");
+    const isIncome = record.type === "income";
 
-  const amount = document.createElement("strong");
-  const isIncome = record.type === "income";
+    amount.className = isIncome ? "income" : "expense";
+    amount.textContent =
+      `${isIncome ? "+" : "-"}$${Number(record.amount).toLocaleString("zh-TW")}`;
 
-  amount.className = isIncome ? "income" : "expense";
-  amount.textContent =
-    `${isIncome ? "+" : "-"}$${record.amount.toLocaleString("zh-TW")}`;
+    // 編輯按鈕
+    const editButton = document.createElement("button");
+    editButton.textContent = isEnglish ? "Edit" : "編輯";
+    editButton.className = "edit-record";
 
-  // 編輯按鈕
-  const editButton = document.createElement("button");
-  editButton.textContent = "編輯";
-  editButton.className = "edit-record";
+    editButton.addEventListener("click", () => {
+      // 將原本資料帶回輸入欄位
+      recordType = record.type;
 
-  editButton.addEventListener("click", () => {
-    // 將原本資料帶回輸入欄位
-    recordType = record.type;
+      recordAmount.value = record.amount;
+      recordCategory.value = record.category;
+      recordDate.value = record.date;
+      recordNote.value = record.note || "";
 
-    recordAmount.value = record.amount;
-    recordCategory.value = record.category;
-    recordDate.value = record.date;
-    recordNote.value = record.note || "";
+      // 帶回原本的餐點名稱與熱量
+      calorieFoodName.value = record.foodName || "";
+      recordCalories.value = record.calories || "";
 
-// 帶回原本的餐點名稱與熱量
-calorieFoodName.value = record.foodName || "";
-recordCalories.value = record.calories || "";
+      // 更新熱量欄位顯示
+      updateCalorieFields();
 
-// 更新熱量欄位顯示
-updateCalorieFields();
+      // 更新收入與支出按鈕
+      expenseType.classList.toggle("active", recordType === "expense");
+      incomeType.classList.toggle("active", recordType === "income");
 
-    // 更新收入與支出按鈕
-    expenseType.classList.toggle("active", recordType === "expense");
-    incomeType.classList.toggle("active", recordType === "income");
+      // 暫存正在編輯的紀錄 ID
+      editingRecordId = record.id;
 
-    // 暫存正在編輯的紀錄 ID
-    editingRecordId = record.id;
+      // 更改儲存按鈕文字
+      saveRecord.textContent = isEnglish ? "Save Changes" : "儲存修改";
 
-    // 更改儲存按鈕文字
-    saveRecord.textContent = "儲存修改";
-
-    // 滾動到輸入表單
-    document.querySelector(".record-form").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      // 滾動到輸入表單
+      document.querySelector(".record-form").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     });
+
+    // 刪除按鈕
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = isEnglish ? "Delete" : "刪除";
+    deleteButton.className = "delete-record";
+
+    deleteButton.addEventListener("click", () => {
+      const confirmed = confirm(
+        isEnglish
+          ? "Are you sure you want to delete this record?"
+          : "確定要刪除這筆紀錄嗎？"
+      );
+
+      if (!confirmed) return;
+
+      records = records.filter((item) => item.id !== record.id);
+
+      localStorage.setItem(
+        "pocketBuddyRecords",
+        JSON.stringify(records)
+      );
+
+      renderRecords();
+    });
+
+    // 顯示所有內容
+    item.appendChild(info);
+    item.appendChild(amount);
+    item.appendChild(editButton);
+    item.appendChild(deleteButton);
+
+    recordList.appendChild(item);
   });
 
-
-  // 刪除按鈕
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "刪除";
-  deleteButton.className = "delete-record";
-// 編輯分類預算
-editButton.addEventListener("click", () => {
-  const newAmount = Number(
-    prompt(`請輸入「${category}」的新預算金額：`, amount)
-  );
-
-  // 取消輸入
-  if (newAmount === 0 || !newAmount) return;
-
-  if (newAmount < 0) {
-    alert("請輸入大於 0 的金額！");
-    return;
-  }
-
-  const total = Number(budgets[selectedMonth] || 0);
-
-  const allocated = Object.entries(
-    categoryBudgets[selectedMonth]
-  )
-    .filter(([name]) => name !== category)
-    .reduce((sum, [, value]) => sum + Number(value), 0);
-
-  const available = total - allocated;
-
-  if (newAmount > available) {
-    alert(
-      `超出可分配額度囉！目前最多只能安排 $${Math.max(available, 0).toLocaleString()} ♡`
-    );
-    return;
-  }
-
-  categoryBudgets[selectedMonth][category] = newAmount;
-
-  localStorage.setItem(
-    "pocketBuddyCategoryBudgets",
-    JSON.stringify(categoryBudgets)
-  );
-
-  renderCategoryBudgets();
-
-  alert("分類預算修改成功！♡");
-});
-
-  deleteButton.addEventListener("click", () => {
-    const confirmed = confirm("確定要刪除這筆紀錄嗎？");
-
-    if (!confirmed) return;
-
-    records = records.filter((item) => item.id !== record.id);
-
-    localStorage.setItem(
-      "pocketBuddyRecords",
-      JSON.stringify(records)
-    );
-
-    renderRecords();
-  });
-
-item.appendChild(info);
-item.appendChild(amount);
-item.appendChild(editButton);
-item.appendChild(deleteButton);
-
-  recordList.appendChild(item);
-});
-
-
+  // 計算本月收入
   const income = monthlyRecords
     .filter((record) => record.type === "income")
-    .reduce((sum, record) => sum + record.amount, 0);
+    .reduce((sum, record) => sum + Number(record.amount), 0);
 
+  // 計算本月支出
   const expense = monthlyRecords
     .filter((record) => record.type === "expense")
-    .reduce((sum, record) => sum + record.amount, 0);
+    .reduce((sum, record) => sum + Number(record.amount), 0);
 
   const balance = income - expense;
 
@@ -535,8 +525,10 @@ item.appendChild(deleteButton);
 
   document.querySelector("#totalBalance").textContent =
     `${balance < 0 ? "-$" : "$"}${Math.abs(balance).toLocaleString("zh-TW")}`;
-renderCategoryAnalysis();
+
+  renderCategoryAnalysis();
 }
+
 
 
 
@@ -632,8 +624,18 @@ const currentMonthLabel = document.querySelector("#currentMonthLabel");
 function updateMonthLabel() {
   const [year, month] = selectedMonth.split("-");
 
-  currentMonthLabel.textContent =
-    `${year} 年 ${Number(month)} 月`;
+  if (currentLanguage === "en") {
+    const date = new Date(Number(year), Number(month) - 1);
+
+    const monthName = date.toLocaleString("en-US", {
+      month: "long"
+    });
+
+    currentMonthLabel.textContent = `${monthName} ${year}`;
+  } else {
+    currentMonthLabel.textContent =
+      `${year} 年 ${Number(month)} 月`;
+  }
 }
 
 // 切換月份
@@ -779,22 +781,43 @@ let calendarViewDate = new Date();
 // 更新日期按鈕上的文字
 function updateSelectedDateLabel() {
   if (!recordDate.value) {
-    selectedDateLabel.textContent = "選擇日期";
+    selectedDateLabel.textContent =
+      currentLanguage === "en" ? "Select Date" : "選擇日期";
     return;
   }
 
   const [year, month, day] = recordDate.value.split("-");
-  selectedDateLabel.textContent =
-    `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;
+
+  if (currentLanguage === "en") {
+    const date = new Date(recordDate.value + "T00:00:00");
+
+    selectedDateLabel.textContent = date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  } else {
+    selectedDateLabel.textContent =
+      `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;
+  }
 }
 
+  
 // 顯示月曆
 function renderCalendar() {
   const year = calendarViewDate.getFullYear();
   const month = calendarViewDate.getMonth();
 
+if (currentLanguage === "en") {
+  const monthName = calendarViewDate.toLocaleString("en-US", {
+    month: "long"
+  });
+
+  calendarMonth.textContent = `${monthName} ${year}`;
+} else {
   calendarMonth.textContent =
     `${year} 年 ${month + 1} 月`;
+}
 
   calendarDays.replaceChildren();
 
@@ -1038,20 +1061,32 @@ if (used > total && total > 0) {
   budgetProgressBar.style.backgroundColor = "#8D9B76";
 }
 
+
   // 更新提示文字
+  const isEnglish = currentLanguage === "en";
+
   if (total === 0) {
-  budgetProgressText.textContent = "請先設定本月預算 ♡";
-} else if (used > total) {
-  budgetProgressText.textContent =
-    "已超出預算，記得調整接下來的支出！";
-} else if (percentage >= 80) {
-  budgetProgressText.textContent =
-    "快接近預算上限囉，稍微留意花費！";
-} else {
-  budgetProgressText.textContent =
-    "目前控制得很好，繼續保持~";
+    budgetProgressText.textContent = isEnglish
+      ? "Please set your monthly budget first ♡"
+      : "請先設定本月預算 ♡";
+
+  } else if (used > total) {
+    budgetProgressText.textContent = isEnglish
+      ? "You've exceeded your budget. Remember to adjust your upcoming expenses!"
+      : "已超出預算，記得調整接下來的支出！";
+
+  } else if (percentage >= 80) {
+    budgetProgressText.textContent = isEnglish
+      ? "You're getting close to your budget limit. Keep an eye on your spending!"
+      : "快接近預算上限囉，稍微留意花費！";
+
+  } else {
+    budgetProgressText.textContent = isEnglish
+      ? "You're doing amazing! Keep up the good work~ ♡"
+       : "目前控制得很好，繼續保持~";
+  }
 }
-}
+
 
 // 儲存目前月份的預算
 saveBudgetButton.addEventListener("click", () => {
@@ -1075,6 +1110,7 @@ updateHomeBudget();
 alert("本月預算已儲存成功！♡");
 });
 
+
 // 顯示分類預算清單與使用狀況
 function renderCategoryBudgets() {
   const currentBudgets = categoryBudgets[selectedMonth] || {};
@@ -1083,14 +1119,27 @@ function renderCategoryBudgets() {
 
   const categories = Object.entries(currentBudgets);
 
+  const isEnglish = currentLanguage === "en";
+
   if (categories.length === 0) {
-    categoryBudgetList.textContent = "目前還沒有分類預算";
+    categoryBudgetList.textContent = isEnglish
+      ? "No category budgets yet"
+      : "目前還沒有分類預算";
     return;
   }
 
+  const categoryNames = {
+    "飲食": "Food",
+    "交通": "Transportation",
+    "購物": "Shopping",
+    "娛樂": "Entertainment",
+    "生活用品": "Daily Essentials",
+    "學習": "Education",
+    "其他": "Others"
+  };
+
   categories.forEach(([category, amount]) => {
 
-    // 計算該分類本月實際支出
     const used = records
       .filter((record) =>
         record.type === "expense" &&
@@ -1105,130 +1154,135 @@ function renderCategoryBudgets() {
     item.className = "category-budget-item";
 
     const title = document.createElement("h3");
-    title.textContent = category;
+    title.textContent = isEnglish
+      ? (categoryNames[category] || category)
+      : category;
 
     const detail = document.createElement("p");
-    detail.textContent =
-      `預算 $${Number(amount).toLocaleString()}｜已用 $${used.toLocaleString()}`;
+    detail.textContent = isEnglish
+      ? `Budget $${Number(amount).toLocaleString()} | Spent $${used.toLocaleString()}`
+      : `預算 $${Number(amount).toLocaleString()}｜已用 $${used.toLocaleString()}`;
 
     const result = document.createElement("p");
 
     if (remaining < 0) {
-      result.textContent =
-        `已超支 $${Math.abs(remaining).toLocaleString()}`;
+      result.textContent = isEnglish
+        ? `Over budget by $${Math.abs(remaining).toLocaleString()}`
+        : `已超支 $${Math.abs(remaining).toLocaleString()}`;
     } else {
-      result.textContent =
-        `剩餘 $${remaining.toLocaleString()}`;
+      result.textContent = isEnglish
+        ? `Remaining $${remaining.toLocaleString()}`
+        : `剩餘 $${remaining.toLocaleString()}`;
     }
 
-// 計算預算使用比例
-const percentage = Number(amount) > 0
-  ? Math.min((used / Number(amount)) * 100, 100)
-  : 0;
+    // 計算預算使用比例
+    const percentage = Number(amount) > 0
+      ? Math.min((used / Number(amount)) * 100, 100)
+      : 0;
 
-// 建立進度條
-const progress = document.createElement("div");
-progress.className = "category-budget-progress";
+    // 建立進度條
+    const progress = document.createElement("div");
+    progress.className = "category-budget-progress";
 
-const progressBar = document.createElement("div");
-progressBar.className = "category-budget-progress-bar";
-progressBar.style.width = `${percentage}%`;
+    const progressBar = document.createElement("div");
+    progressBar.className = "category-budget-progress-bar";
+    progressBar.style.width = `${percentage}%`;
 
-progress.appendChild(progressBar);
+    progress.appendChild(progressBar);
 
-// 顯示所有內容
-// 建立操作按鈕區
-const actions = document.createElement("div");
-actions.className = "category-budget-actions";
+    // 建立操作按鈕區
+    const actions = document.createElement("div");
+    actions.className = "category-budget-actions";
 
-// 編輯按鈕
-const editButton = document.createElement("button");
-editButton.type = "button";
-editButton.textContent = "✎ 編輯";
-editButton.className = "category-budget-edit";
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = isEnglish ? "✎ Edit" : "✎ 編輯";
+    editButton.className = "category-budget-edit";
 
-// 刪除按鈕
-const deleteButton = document.createElement("button");
-deleteButton.type = "button";
-deleteButton.textContent = "🗑 刪除";
-deleteButton.className = "category-budget-delete";
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = isEnglish ? "🗑 Delete" : "🗑 刪除";
+    deleteButton.className = "category-budget-delete";
 
-// 放入按鈕
-actions.append(editButton, deleteButton);
-// ===== 編輯分類預算 =====
-editButton.addEventListener("click", () => {
-  const input = prompt(
-    `請輸入「${category}」的新預算金額：`,
-    amount
-  );
+    actions.append(editButton, deleteButton);
 
-  if (input === null) return;
+    // 編輯分類預算
+    editButton.addEventListener("click", () => {
+      const input = prompt(
+        isEnglish
+          ? `Enter the new budget for "${categoryNames[category] || category}":`
+          : `請輸入「${category}」的新預算金額：`,
+        amount
+      );
 
-  const newAmount = Number(input);
+      if (input === null) return;
 
-  if (!Number.isFinite(newAmount) || newAmount <= 0) {
-    alert("請輸入大於 0 的有效金額！");
-    return;
-  }
+      const newAmount = Number(input);
 
-  const total = Number(budgets[selectedMonth] || 0);
+      if (!Number.isFinite(newAmount) || newAmount <= 0) {
+        alert(isEnglish
+          ? "Please enter a valid amount greater than 0!"
+          : "請輸入大於 0 的有效金額！");
+        return;
+      }
 
-  const allocated = Object.entries(
-    categoryBudgets[selectedMonth]
-  )
-    .filter(([name]) => name !== category)
-    .reduce((sum, [, value]) => sum + Number(value), 0);
+      const total = Number(budgets[selectedMonth] || 0);
 
-  const available = total - allocated;
+      const allocated = Object.entries(
+        categoryBudgets[selectedMonth]
+      )
+        .filter(([name]) => name !== category)
+        .reduce((sum, [, value]) => sum + Number(value), 0);
 
-  if (newAmount > available) {
-    alert(
-      `超出可分配額度囉！目前最多只能安排 $${Math.max(available, 0).toLocaleString()} ♡`
-    );
-    return;
-  }
+      const available = total - allocated;
 
-  categoryBudgets[selectedMonth][category] = newAmount;
+      if (newAmount > available) {
+        alert(
+          isEnglish
+            ? `This exceeds the available budget! Maximum available: $${Math.max(available, 0).toLocaleString()}`
+            : `超出可分配額度囉！目前最多只能安排 $${Math.max(available, 0).toLocaleString()} ♡`
+        );
+        return;
+      }
 
-  localStorage.setItem(
-    "pocketBuddyCategoryBudgets",
-    JSON.stringify(categoryBudgets)
-  );
+      categoryBudgets[selectedMonth][category] = newAmount;
 
-  renderCategoryBudgets();
-  renderBudget();
+      localStorage.setItem(
+        "pocketBuddyCategoryBudgets",
+        JSON.stringify(categoryBudgets)
+      );
 
-  alert("分類預算修改成功！♡");
-});
+      renderCategoryBudgets();
 
+      alert(isEnglish
+        ? "Category budget updated successfully!"
+        : "分類預算修改成功！♡");
+    });
 
-// ===== 刪除分類預算 =====
-deleteButton.addEventListener("click", () => {
-  const confirmed = confirm(
-    `確定要刪除「${category}」的分類預算嗎？`
-  );
+    // 刪除分類預算
+    deleteButton.addEventListener("click", () => {
+      const confirmed = confirm(
+        isEnglish
+          ? "Are you sure you want to delete this category budget?"
+          : "確定要刪除這個分類預算嗎？"
+      );
 
-  if (!confirmed) return;
+      if (!confirmed) return;
 
-  delete categoryBudgets[selectedMonth][category];
+      delete categoryBudgets[selectedMonth][category];
 
-  localStorage.setItem(
-    "pocketBuddyCategoryBudgets",
-    JSON.stringify(categoryBudgets)
-  );
+      localStorage.setItem(
+        "pocketBuddyCategoryBudgets",
+        JSON.stringify(categoryBudgets)
+      );
 
-  renderCategoryBudgets();
-  renderBudget();
+      renderCategoryBudgets();
+    });
 
-  alert(`${category}分類預算已刪除！♡`);
-});
-
-// 顯示所有內容
-item.append(title, detail, progress, result, actions);
-categoryBudgetList.appendChild(item);
+    item.append(title, detail, progress, result, actions);
+    categoryBudgetList.appendChild(item);
   });
 }
-
 
 // 儲存分類預算
 saveCategoryBudget.addEventListener("click", () => {
@@ -1347,7 +1401,11 @@ document.getElementById("addCustomFood").addEventListener("click", () => {
   const type = document.getElementById("customFoodType").value;
 
   if (!name) {
-    alert("請輸入食物名稱！");
+    alert(
+  currentLanguage === "zh"
+    ? "請輸入食物名稱！"
+    : "Please enter a food name!"
+);
     return;
   }
 
@@ -1582,11 +1640,17 @@ function renderCalorieCalendar() {
   const year = calorieCalendarViewDate.getFullYear();
   const month = calorieCalendarViewDate.getMonth();
 
-  // 更新月份標題
+// 更新月份標題
+if (currentLanguage === "en") {
+  const monthName = calorieCalendarViewDate.toLocaleString("en-US", {
+    month: "long"
+  });
+
+  calorieCalendarMonth.textContent = `${monthName} ${year}`;
+} else {
   calorieCalendarMonth.textContent =
     `${year} 年 ${month + 1} 月`;
-
-  // 取得當月第一天是星期幾
+}  // 取得當月第一天是星期幾
   const firstDay = new Date(year, month, 1).getDay();
 
   // 取得當月總天數
@@ -1695,10 +1759,17 @@ function updateCalorieDateLabel() {
   const month = date.getMonth() + 1;
   const day = date.getDate();
 
-  calorieDateLabel.textContent =
-    `${year} 年 ${month} 月 ${day} 日`;
+  if (currentLanguage === "en") {
+    calorieDateLabel.textContent = date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  } else {
+    calorieDateLabel.textContent =
+      `${year} 年 ${month} 月 ${day} 日`;
+  }
 }
-
 // 切換熱量日記日期
 function changeCalorieDate(offset) {
   const date = new Date(selectedCalorieDate + "T00:00:00");
@@ -1797,3 +1868,119 @@ showCalorie = function () {
   loadCalorieGoal();
   updateDailyCalories();
 };
+
+
+// ===== Pocket Buddy 中英文切換 =====
+
+
+// 取得翻譯文字
+function t(key) {
+  const words = {
+    delete: {
+      zh: "刪除",
+      en: "Delete"
+    },
+    edit: {
+      zh: "編輯",
+      en: "Edit"
+    },
+    save: {
+      zh: "儲存",
+      en: "Save"
+    }
+  };
+
+  return words[key]?.[currentLanguage] || key;
+}
+
+const languageToggle =
+  document.getElementById("languageToggle");
+
+// ===== 更新語言 =====
+function updateLanguage() {
+
+  // 更新一般文字
+  document.querySelectorAll("[data-zh][data-en]").forEach((element) => {
+    element.innerHTML = element.dataset[currentLanguage];
+  });
+
+  // 更新下拉選單文字
+  document.querySelectorAll("option[data-zh][data-en]").forEach((option) => {
+    option.textContent = option.dataset[currentLanguage];
+  });
+
+  // 更新輸入框提示文字
+  document.querySelectorAll("[data-zh-placeholder][data-en-placeholder]").forEach((element) => {
+    element.placeholder =
+      element.dataset[currentLanguage + "Placeholder"];
+  });
+
+  // 更新語言切換按鈕
+  if (languageToggle) {
+    languageToggle.textContent =
+      currentLanguage === "zh" ? "中 / EN" : "EN / 中";
+  }
+// 同步更新動態分類預算清單
+if (typeof renderCategoryBudgets === "function") {
+  renderCategoryBudgets();
+}
+
+// 同步更新動態記帳紀錄
+if (typeof renderRecords === "function") {
+  renderRecords();
+}
+
+// 同步更新熱量日記日期
+if (typeof updateCalorieDateLabel === "function") {
+  updateCalorieDateLabel();
+}
+
+// 同步更新熱量月曆
+if (typeof renderCalorieCalendar === "function") {
+  renderCalorieCalendar();
+}
+// 同步更新記帳日期
+if (typeof updateSelectedDateLabel === "function") {
+  updateSelectedDateLabel();
+}
+
+// 同步更新記帳月份
+if (typeof updateMonthLabel === "function") {
+  updateMonthLabel();
+}
+
+// 同步更新記帳月曆
+if (typeof renderCalendar === "function") {
+  renderCalendar();
+}
+}
+
+
+// ===== 點擊切換語言 =====
+if (languageToggle) {
+
+  languageToggle.addEventListener("click", () => {
+
+    currentLanguage =
+      currentLanguage === "zh" ? "en" : "zh";
+
+    localStorage.setItem(
+      "pocketBuddyLanguage",
+      currentLanguage
+    );
+
+    updateLanguage();
+
+  });
+
+}
+
+
+// ===== 網頁載入時套用語言 =====
+updateLanguage();
+// 網頁載入時套用語言
+updateLanguage();
+
+
+// 網頁載入時套用語言
+updateLanguage();

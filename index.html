@@ -19,11 +19,26 @@
       <div class="header-tape"></div>
       <div class="journal-brand">
         <span class="brand-icon">🐻</span>
-        <span>MY LITTLE JOURNAL</span>
+        <span data-zh="我的生活手帳" data-en="MY LITTLE JOURNAL">
+  我的生活手帳
+</span>
       </div>
+
+<button type="button" id="languageToggle" class="language-toggle">
+  中 / EN
+</button>
+
+
       <div class="journal-date">
-        <span>MY DAILY LIFE</span>
-        <span class="level">⭐ LV.1 新手管家</span>
+        <span data-zh="我的日常生活" data-en="MY DAILY LIFE">
+  我的日常生活
+</span>
+        <span
+  class="level"
+  data-zh="⭐ LV.1 新手管家"
+  data-en="⭐ LV.1 Beginner Buddy">
+  ⭐ LV.1 新手管家
+</span>
       </div>
     </header>
 
@@ -32,8 +47,15 @@
       <div class="welcome-tape"></div>
       <div class="welcome-text">
         <p class="small-text">Dear, Me ♡</p>
-        <h1>今天也要<br>好好生活！</h1>
-        <p>慢慢來也沒關係，<br>小熊會陪你一起努力 ✨</p>
+       <h1 data-zh="今天也要<br>好好生活！"
+    data-en="Have a lovely<br>day!">
+  今天也要<br>好好生活！
+</h1>
+
+<p data-zh="慢慢來也沒關係，<br>小熊會陪你一起努力 ✨"
+   data-en="Take your time,<br>your little bear is here for you ✨">
+  慢慢來也沒關係，<br>小熊會陪你一起努力 ✨
+</p>
       </div>
       <div class="mascot">
         <span>🐻</span>
@@ -44,16 +66,29 @@
     </section>
 
     <!-- 預算手帳 -->
-    <section class="budget-card">
-      <div class="paper-label">💰 MY BUDGET</div>
-      <p class="budget-title">本月剩餘生活費</p>
-      <h2 id="remainingBudget">$10,000</h2>
-      <div class="budget-bar">
-        <div class="budget-progress"></div>
-      </div>
-      <p class="budget-note">✎ 把每一分錢都好好照顧</p>
-      <span class="budget-sticker">SAVE<br>♡</span>
-    </section>
+<section class="budget-card">
+  <div class="paper-label">💰 MY BUDGET</div>
+
+  <p class="budget-title"
+     data-zh="本月剩餘生活費"
+     data-en="Remaining Monthly Budget">
+    本月剩餘生活費
+  </p>
+
+  <h2 id="remainingBudget">$10,000</h2>
+
+  <div class="budget-bar">
+    <div class="budget-progress"></div>
+  </div>
+
+  <p class="budget-note"
+     data-zh="✎ 把每一分錢都好好照顧"
+     data-en="✎ Make Every Penny Count">
+    ✎ 把每一分錢都好好照顧
+  </p>
+
+  <span class="budget-sticker">SAVE<br>♡</span>
+</section>
 
     <!-- 今日任務 -->
     <section class="section task-section">
@@ -98,228 +133,277 @@
       </div>
     </section>
 
-    <!-- 生活功能 -->
-    <section class="section feature-section">
-      <div class="section-heading">
-        <span class="heading-icon">♡</span>
-        <div>
-          <p class="english-label">LITTLE THINGS IN LIFE</p>
-          <h2>我的生活工具箱</h2>
-        </div>
-      </div>
+  
+<!-- 生活功能 -->
+<section class="section feature-section">
+  <div class="section-heading">
+    <span class="heading-icon">♡</span>
+    <div>
+      <p class="english-label">LITTLE THINGS IN LIFE</p>
+      <h2 data-zh="我的生活工具箱"
+          data-en="My Life Toolkit">
+        我的生活工具箱
+      </h2>
+    </div>
+  </div>
 
-      <div class="feature-grid">
+  <div class="feature-grid">
 
-        <button class="feature feature-yellow" data-page="記帳">
-          <span class="feature-tape"></span>
-          <span class="feature-emoji">💰</span>
-          <h3>每日記帳</h3>
-          <p>管理收入與支出</p>
-          <span class="feature-number">01</span>
-        </button>
+    <button class="feature feature-yellow" data-page="記帳">
+      <span class="feature-tape"></span>
+      <span class="feature-emoji">💰</span>
+      <h3 data-zh="每日記帳" data-en="Daily Expense Tracker">每日記帳</h3>
+      <p data-zh="管理收入與支出" data-en="Manage your income and expenses">管理收入與支出</p>
+      <span class="feature-number">01</span>
+    </button>
 
-        <button class="feature feature-pink" data-page="預算">
-          <span class="feature-tape"></span>
-          <span class="feature-emoji">🐷</span>
-          <h3>預算規劃</h3>
-          <p>掌握每月生活費</p>
-          <span class="feature-number">02</span>
-        </button>
+    <button class="feature feature-pink" data-page="預算">
+      <span class="feature-tape"></span>
+      <span class="feature-emoji">🐷</span>
+      <h3 data-zh="預算規劃" data-en="Budget Planning">預算規劃</h3>
+      <p data-zh="掌握每月生活費" data-en="Keep track of your monthly budget">掌握每月生活費</p>
+      <span class="feature-number">02</span>
+    </button>
 
-        <button class="feature feature-green" data-page="三餐">
-          <span class="feature-tape"></span>
-          <span class="feature-emoji">🍱</span>
-          <h3>AI 三餐推薦</h3>
-          <p>今天吃什麼？</p>
-          <span class="feature-number">03</span>
-        </button>
+    <button class="feature feature-green" data-page="三餐">
+      <span class="feature-tape"></span>
+      <span class="feature-emoji">🍱</span>
+      <h3 data-zh="AI 三餐推薦" data-en="AI Meal Recommendations">AI 三餐推薦</h3>
+      <p data-zh="今天吃什麼？" data-en="What should I eat today?">今天吃什麼？</p>
+      <span class="feature-number">03</span>
+    </button>
 
-        <button class="feature feature-blue" data-page="熱量">
-          <span class="feature-tape"></span>
-          <span class="feature-emoji">🥑</span>
-          <h3>熱量管理</h3>
-          <p>記錄每日飲食</p>
-          <span class="feature-number">04</span>
-        </button>
+    <button class="feature feature-blue" data-page="熱量">
+      <span class="feature-tape"></span>
+      <span class="feature-emoji">🥑</span>
+      <h3 data-zh="熱量管理" data-en="Calorie Tracker">熱量管理</h3>
+      <p data-zh="記錄每日飲食" data-en="Track your daily food intake">記錄每日飲食</p>
+      <span class="feature-number">04</span>
+    </button>
 
-      </div>
-    </section>
+  </div>
+</section>
+
 
 <!-- ===== 記帳獨立頁面 ===== -->
 <section id="recordPage" class="record-page" hidden>
 
   <div class="record-header">
-    <button id="backHome" class="back-button">
+    <button id="backHome" class="back-button"
+      data-zh="← 回到首頁" data-en="← Back Home">
       ← 回到首頁
     </button>
 
     <p>MY LITTLE JOURNAL</p>
-    <h1>我的小帳本 ♡</h1>
-    <span>把生活中的每一筆都好好收藏</span>
+
+    <h2 data-zh="我的小帳本 ♡" data-en="My Little Journal ♡">
+      我的小帳本 ♡
+    </h2>
+
+    <span
+      data-zh="把生活中的每一筆都好好收藏"
+      data-en="Keep track of every little moment">
+      把生活中的每一筆都好好收藏
+    </span>
   </div>
 
+  <!-- ===== 月份切換 ===== -->
+  <div class="month-switcher">
 
-<!-- ===== 月份切換 ===== -->
-<div class="month-switcher">
+    <button type="button" id="prevMonth">←</button>
 
-  <button type="button" id="prevMonth">
-    ←
-  </button>
+    <h2 id="currentMonthLabel">2026 年 12 月</h2>
 
-  <h2 id="currentMonthLabel">2026 年 12 月</h2>
+    <button type="button" id="nextMonth">→</button>
 
-  <button type="button" id="nextMonth">
-    →
-  </button>
-
-</div>
+  </div>
 
   <!-- 收支統計 -->
   <div class="record-summary">
 
     <div class="summary-item">
-      <p>本月收入</p>
+      <p data-zh="本月收入" data-en="Monthly Income">本月收入</p>
       <h2 id="totalIncome">$0</h2>
     </div>
 
     <div class="summary-item">
-      <p>本月支出</p>
+      <p data-zh="本月支出" data-en="Monthly Expenses">本月支出</p>
       <h2 id="totalExpense">$0</h2>
     </div>
 
     <div class="summary-item">
-      <p>本月結餘</p>
+      <p data-zh="本月結餘" data-en="Monthly Balance">本月結餘</p>
       <h2 id="totalBalance">$0</h2>
     </div>
 
   </div>
 
-  <!-- 新增紀錄 -->
   <div class="record-form">
 
-    <h2>✎ 新增一筆紀錄</h2>
+    <h2 data-zh="✎ 新增一筆紀錄" data-en="✎ Add a New Record">
+      ✎ 新增一筆紀錄
+    </h2>
 
     <div class="record-type">
-      <button type="button" id="expenseType" class="active">
+      <button type="button" id="expenseType" class="active"
+        data-zh="支出" data-en="Expense">
         支出
       </button>
 
-      <button type="button" id="incomeType">
+      <button type="button" id="incomeType"
+        data-zh="收入" data-en="Income">
         收入
       </button>
     </div>
 
-    <label for="recordAmount">金額</label>
+    <label for="recordAmount"
+      data-zh="金額" data-en="Amount">金額</label>
+
     <input
       type="number"
       id="recordAmount"
       placeholder="請輸入金額"
+      data-zh-placeholder="請輸入金額"
+      data-en-placeholder="Enter amount"
       min="1"
     >
 
-    <label for="recordCategory">分類</label>
+    <label for="recordCategory"
+      data-zh="分類" data-en="Category">分類</label>
+
     <select id="recordCategory">
-      <option value="飲食">飲食</option>
-      <option value="交通">交通</option>
-      <option value="購物">購物</option>
-      <option value="娛樂">娛樂</option>
-      <option value="生活">生活用品</option>
-      <option value="學習">學習</option>
-      <option value="其他">其他</option>
+      <option value="飲食" data-zh="飲食" data-en="Food">飲食</option>
+      <option value="交通" data-zh="交通" data-en="Transportation">交通</option>
+      <option value="購物" data-zh="購物" data-en="Shopping">購物</option>
+      <option value="娛樂" data-zh="娛樂" data-en="Entertainment">娛樂</option>
+      <option value="生活" data-zh="生活用品" data-en="Daily Supplies">生活用品</option>
+      <option value="學習" data-zh="學習" data-en="Education">學習</option>
+      <option value="其他" data-zh="其他" data-en="Other">其他</option>
     </select>
 
-  <label>日期</label>
+    <label data-zh="日期" data-en="Date">日期</label>
 
-<div class="custom-calendar">
-  <button type="button" id="calendarToggle" class="calendar-toggle">
-    <span>♡</span>
-    <span id="selectedDateLabel">選擇日期</span>
-    <span>▾</span>
-  </button>
+    <div class="custom-calendar">
+      <button type="button" id="calendarToggle" class="calendar-toggle">
+        <span>♡</span>
+        <span id="selectedDateLabel"
+          data-zh="選擇日期" data-en="Select Date">選擇日期</span>
+        <span>▾</span>
+      </button>
 
-  <div id="calendarPopup" class="calendar-popup" hidden>
-    <div class="calendar-header">
-      <button type="button" id="calendarPrev">←</button>
-      <h3 id="calendarMonth"></h3>
-      <button type="button" id="calendarNext">→</button>
+      <div id="calendarPopup" class="calendar-popup" hidden>
+        <div class="calendar-header">
+          <button type="button" id="calendarPrev">←</button>
+          <h3 id="calendarMonth"></h3>
+          <button type="button" id="calendarNext">→</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span data-zh="日" data-en="Sun">日</span>
+          <span data-zh="一" data-en="Mon">一</span>
+          <span data-zh="二" data-en="Tue">二</span>
+          <span data-zh="三" data-en="Wed">三</span>
+          <span data-zh="四" data-en="Thu">四</span>
+          <span data-zh="五" data-en="Fri">五</span>
+          <span data-zh="六" data-en="Sat">六</span>
+        </div>
+
+        <div id="calendarDays" class="calendar-days"></div>
+      </div>
     </div>
 
-    <div class="calendar-weekdays">
-      <span>日</span>
-      <span>一</span>
-      <span>二</span>
-      <span>三</span>
-      <span>四</span>
-      <span>五</span>
-      <span>六</span>
-    </div>
+    <input type="date" id="recordDate" hidden>
 
-    <div id="calendarDays" class="calendar-days"></div>
-  </div>
-</div>
+    <label for="recordNote"
+      data-zh="備註" data-en="Note">備註</label>
 
-<input type="date" id="recordDate" hidden>
-
-    <label for="recordNote">備註</label>
     <input
       type="text"
       id="recordNote"
       placeholder="例如：午餐、搭公車"
+      data-zh-placeholder="例如：午餐、搭公車"
+      data-en-placeholder="e.g. Lunch, Bus fare"
     >
 
-<!-- 飲食熱量欄位 -->
-<div id="calorieFields" hidden>
+    <!-- 飲食熱量欄位 -->
+    <div id="calorieFields" hidden>
 
-  <label for="calorieFoodName">餐點名稱</label>
-  <input
-    type="text"
-    id="calorieFoodName"
-    placeholder="例如：雞腿便當、珍珠奶茶"
-  >
+      <label for="calorieFoodName"
+        data-zh="餐點名稱" data-en="Meal Name">餐點名稱</label>
 
-<button type="button" id="estimateCalories">
-  ✦ 估算熱量
-</button>
+      <input
+        type="text"
+        id="calorieFoodName"
+        placeholder="例如：雞腿便當、珍珠奶茶"
+        data-zh-placeholder="例如：雞腿便當、珍珠奶茶"
+        data-en-placeholder="e.g. Chicken Bento, Bubble Tea"
+      >
 
-  <label for="recordCalories">熱量（大卡）</label>
-  <input
-    type="number"
-    id="recordCalories"
-    placeholder="估算後可自行修改"
-    min="0"
-  >
+      <button type="button" id="estimateCalories"
+        data-zh="✦ 估算熱量" data-en="✦ Estimate Calories">
+        ✦ 估算熱量
+      </button>
 
-</div>
+      <label for="recordCalories"
+        data-zh="熱量（大卡）" data-en="Calories (kcal)">
+        熱量（大卡）
+      </label>
 
-    <button type="button" id="saveRecord">
+      <input
+        type="number"
+        id="recordCalories"
+        placeholder="估算後可自行修改"
+        data-zh-placeholder="估算後可自行修改"
+        data-en-placeholder="You can edit after estimating"
+        min="0"
+      >
+
+    </div>
+
+    <button type="button" id="saveRecord"
+      data-zh="＋ 儲存紀錄" data-en="＋ Save Record">
       ＋ 儲存紀錄
     </button>
 
   </div>
 
-  <!-- 紀錄清單 -->
+  <!-- ===== 消費分類分析 ===== -->
+  <div class="category-analysis" id="analysis">
 
-<!-- ===== 消費分類分析 ===== -->
-<div class="category-analysis" id="analysis">
+    <h2 data-zh="♡ 本月消費分析" data-en="♡ Monthly Spending Analysis">
+      ♡ 本月消費分析
+    </h2>
 
-  <h2>♡ 本月消費分析</h2>
-
-  <div class="analysis-total">
-    <p>本月總支出</p>
-    <h3 id="analysisTotal">$0</h3>
-  </div>
-
-  <div id="categoryList">
-    <p>目前還沒有消費紀錄 ♡</p>
-  </div>
-
-</div>
-
-  <div class="record-list">
-    <h2>我的收支紀錄</h2>
-    <div id="recordList">
-      <p>目前還沒有紀錄 ♡</p>
+    <div class="analysis-total">
+      <p data-zh="本月總支出" data-en="Total Monthly Expenses">
+        本月總支出
+      </p>
+      <h3 id="analysisTotal">$0</h3>
     </div>
+
+    <div id="categoryList">
+      <p data-zh="目前還沒有消費紀錄 ♡"
+         data-en="No spending records yet ♡">
+        目前還沒有消費紀錄 ♡
+      </p>
+    </div>
+
+  </div>
+
+  <!-- 紀錄清單 -->
+  <div class="record-list">
+
+    <h2 data-zh="我的收支紀錄" data-en="My Transactions">
+      我的收支紀錄
+    </h2>
+
+    <div id="recordList">
+      <p data-zh="目前還沒有紀錄 ♡"
+         data-en="No records yet ♡">
+        目前還沒有紀錄 ♡
+      </p>
+    </div>
+
   </div>
 
 </section>
@@ -329,106 +413,115 @@
 <section id="mealPage" class="meal-page" hidden>
 
   <div class="record-header">
-    <button type="button" id="mealBackHome" class="back-button">
+    <button type="button" id="mealBackHome" class="back-button"
+      data-zh="← 回到首頁" data-en="← Back to Home">
       ← 回到首頁
     </button>
 
     <p>MY DAILY MEALS</p>
-    <h1>今天吃什麼？ 🍱</h1>
-    <span>讓小管家幫你安排美好的一餐</span>
+    <h1 data-zh="今天吃什麼？ 🍱" data-en="What Should I Eat Today? 🍱">今天吃什麼？ 🍱</h1>
+    <span data-zh="讓小管家幫你安排美好的一餐" data-en="Let your little buddy plan a lovely meal for you">讓小管家幫你安排美好的一餐</span>
   </div>
 
   <div class="meal-content">
 
     <div class="meal-form">
-      <h2>♡ 今天的飲食計畫</h2>
+      <h2 data-zh="♡ 今天的飲食計畫" data-en="♡ Today's Meal Plan">♡ 今天的飲食計畫</h2>
 
-      <label for="mealBudget">今日餐費預算</label>
+      <label for="mealBudget" data-zh="今日餐費預算" data-en="Today's Meal Budget">今日餐費預算</label>
       <input
         type="number"
         id="mealBudget"
         placeholder="例如：200"
+        data-zh-placeholder="例如：200"
+        data-en-placeholder="e.g. 200"
         min="1"
       >
 
-      <label for="mealPreference">今天想吃什麼類型？</label>
+      <label for="mealPreference" data-zh="今天想吃什麼類型？" data-en="What kind of food would you like today?">今天想吃什麼類型？</label>
       <select id="mealPreference">
-        <option value="不限">都可以，幫我決定</option>
-        <option value="中式">中式料理</option>
-        <option value="日式">日式料理</option>
-        <option value="韓式">韓式料理</option>
-        <option value="西式">西式料理</option>
-        <option value="輕食">清爽輕食</option>
+        <option value="不限" data-zh="都可以，幫我決定" data-en="Anything, surprise me">都可以，幫我決定</option>
+        <option value="中式" data-zh="中式料理" data-en="Chinese Cuisine">中式料理</option>
+        <option value="日式" data-zh="日式料理" data-en="Japanese Cuisine">日式料理</option>
+        <option value="韓式" data-zh="韓式料理" data-en="Korean Cuisine">韓式料理</option>
+        <option value="西式" data-zh="西式料理" data-en="Western Cuisine">西式料理</option>
+        <option value="輕食" data-zh="清爽輕食" data-en="Light Meals">清爽輕食</option>
       </select>
 
-      <label for="mealNote">不吃的食物或其他需求</label>
+      <label for="mealNote" data-zh="不吃的食物或其他需求" data-en="Food Restrictions or Other Requests">不吃的食物或其他需求</label>
       <input
         type="text"
         id="mealNote"
         placeholder="例如：不吃辣、不吃牛肉"
+        data-zh-placeholder="例如：不吃辣、不吃牛肉"
+        data-en-placeholder="e.g. No spicy food, no beef"
       >
 
-      <button type="button" id="recommendMeal">
+      <button type="button" id="recommendMeal"
+        data-zh="✦ 幫我推薦餐點" data-en="✦ Recommend a Meal">
         ✦ 幫我推薦餐點
       </button>
     </div>
 
-    
-<!-- 我的食物資料庫 -->
-<div class="custom-food-section">
+    <!-- 我的食物資料庫 -->
+    <div class="custom-food-section">
 
-  <h2>♡ 我的食物收藏</h2>
-  <p>收藏自己喜歡的食物，記錄每份食物的熱量。</p>
+      <h2 data-zh="♡ 我的食物收藏" data-en="♡ My Food Collection">♡ 我的食物收藏</h2>
+      <p data-zh="收藏自己喜歡的食物，記錄每份食物的熱量。" data-en="Save your favorite foods and record their calories per serving.">收藏自己喜歡的食物，記錄每份食物的熱量。</p>
 
-  <div class="custom-food-form">
+      <div class="custom-food-form">
 
-    <label for="customFoodName">食物名稱</label>
-    <input
-      type="text"
-      id="customFoodName"
-      placeholder="例如：鮪魚蛋餅"
-    >
+        <label for="customFoodName" data-zh="食物名稱" data-en="Food Name">食物名稱</label>
+        <input
+          type="text"
+          id="customFoodName"
+          placeholder="例如：鮪魚蛋餅"
+          data-zh-placeholder="例如：鮪魚蛋餅"
+          data-en-placeholder="e.g. Tuna and Egg Pancake"
+        >
 
-    <label for="customFoodCalories">每份熱量（大卡）</label>
-    <input
-      type="number"
-      id="customFoodCalories"
-      placeholder="例如：350"
-      min="0"
-    >
+        <label for="customFoodCalories" data-zh="每份熱量（大卡）" data-en="Calories per Serving (kcal)">每份熱量（大卡）</label>
+        <input
+          type="number"
+          id="customFoodCalories"
+          placeholder="例如：350"
+          data-zh-placeholder="例如：350"
+          data-en-placeholder="e.g. 350"
+          min="0"
+        >
 
-    <label for="customFoodType">食物分類</label>
-    <select id="customFoodType">
-      <option value="中式">中式</option>
-      <option value="日式">日式</option>
-      <option value="韓式">韓式</option>
-      <option value="西式">西式</option>
-      <option value="輕食">輕食</option>
-      <option value="飲品">飲品</option>
-      <option value="其他">其他</option>
-    </select>
+        <label for="customFoodType" data-zh="食物分類" data-en="Food Category">食物分類</label>
+        <select id="customFoodType">
+          <option value="中式" data-zh="中式" data-en="Chinese">中式</option>
+          <option value="日式" data-zh="日式" data-en="Japanese">日式</option>
+          <option value="韓式" data-zh="韓式" data-en="Korean">韓式</option>
+          <option value="西式" data-zh="西式" data-en="Western">西式</option>
+          <option value="輕食" data-zh="輕食" data-en="Light Meals">輕食</option>
+          <option value="飲品" data-zh="飲品" data-en="Drinks">飲品</option>
+          <option value="其他" data-zh="其他" data-en="Others">其他</option>
+        </select>
 
-    <button type="button" id="addCustomFood">
-      ＋ 收藏這項食物
-    </button>
+        <button type="button" id="addCustomFood"
+          data-zh="＋ 收藏這項食物" data-en="＋ Save This Food">
+          ＋ 收藏這項食物
+        </button>
 
-  </div>
+      </div>
 
- <button
-  type="button"
-  id="toggleCustomFood"
-  class="custom-food-toggle"
->
-  <span>已收藏食物</span>
-  <span id="customFoodArrow">⌄</span>
-</button>
+      <button
+        type="button"
+        id="toggleCustomFood"
+        class="custom-food-toggle"
+      >
+        <span data-zh="已收藏食物" data-en="Saved Foods">已收藏食物</span>
+        <span id="customFoodArrow">⌄</span>
+      </button>
 
-<div id="customFoodList" class="custom-food-list" hidden></div>
+      <div id="customFoodList" class="custom-food-list" hidden></div>
 
-</div>
+    </div>
 
-<div id="mealResult"></div>
-
+    <div id="mealResult"></div>
 
   </div>
 </section>
@@ -438,98 +531,142 @@
 <section id="budgetPage" class="budget-page" hidden>
 
   <div class="record-header">
-    <button type="button" id="budgetBackHome" class="back-button">
+    <button type="button" id="budgetBackHome" class="back-button"
+      data-zh="← 回到首頁" data-en="← Back Home">
       ← 回到首頁
     </button>
 
     <p>MY MONTHLY PLAN</p>
-    <h1>我的預算本 ♡</h1>
-    <span>好好安排每一分生活費</span>
+
+    <h1 data-zh="我的預算本 ♡" data-en="My Budget Planner ♡">
+      我的預算本 ♡
+    </h1>
+
+    <span
+      data-zh="好好安排每一分生活費"
+      data-en="Plan every penny wisely">
+      好好安排每一分生活費
+    </span>
   </div>
 
   <div class="budget-content">
-<!-- 預算使用狀況 -->
 
+    <!-- 分類預算設定 -->
+    <div class="category-budget">
 
-<!-- 分類預算設定 -->
-<div class="category-budget">
+      <h2 data-zh="♡ 我的分類預算" data-en="♡ My Category Budgets">
+        ♡ 我的分類預算
+      </h2>
 
-  <h2>♡ 我的分類預算</h2>
+      <label for="budgetCategory"
+        data-zh="選擇消費分類" data-en="Select Category">
+        選擇消費分類
+      </label>
 
-  <label for="budgetCategory">選擇消費分類</label>
-  <select id="budgetCategory">
-    <option value="飲食">飲食</option>
-    <option value="交通">交通</option>
-    <option value="購物">購物</option>
-    <option value="娛樂">娛樂</option>
-    <option value="生活">生活用品</option>
-    <option value="學習">學習</option>
-    <option value="其他">其他</option>
-  </select>
+      <select id="budgetCategory">
+        <option value="飲食" data-zh="飲食" data-en="Food">飲食</option>
+        <option value="交通" data-zh="交通" data-en="Transportation">交通</option>
+        <option value="購物" data-zh="購物" data-en="Shopping">購物</option>
+        <option value="娛樂" data-zh="娛樂" data-en="Entertainment">娛樂</option>
+        <option value="生活" data-zh="生活用品" data-en="Daily Supplies">生活用品</option>
+        <option value="學習" data-zh="學習" data-en="Education">學習</option>
+        <option value="其他" data-zh="其他" data-en="Other">其他</option>
+      </select>
 
-  <label for="categoryBudgetAmount">分類預算金額</label>
-  <input
-    type="number"
-    id="categoryBudgetAmount"
-    placeholder="請輸入預算金額"
-    min="1"
-  >
+      <label for="categoryBudgetAmount"
+        data-zh="分類預算金額" data-en="Category Budget Amount">
+        分類預算金額
+      </label>
 
-  <button type="button" id="saveCategoryBudget">
-    ＋ 儲存分類預算
-  </button>
+      <input
+        type="number"
+        id="categoryBudgetAmount"
+        placeholder="請輸入預算金額"
+        data-zh-placeholder="請輸入預算金額"
+        data-en-placeholder="Enter budget amount"
+        min="1"
+      >
 
-  <div id="categoryBudgetList">
-    <p>目前還沒有分類預算</p>
-  </div>
+      <button type="button" id="saveCategoryBudget"
+        data-zh="＋ 儲存分類預算" data-en="＋ Save Category Budget">
+        ＋ 儲存分類預算
+      </button>
 
-</div>
+      <div id="categoryBudgetList">
+        <p data-zh="目前還沒有分類預算"
+           data-en="No category budgets yet">
+          目前還沒有分類預算
+        </p>
+      </div>
 
-  <h2>♡ 本月預算總覽</h2>
+    </div>
 
-<div class="budget-overview">
-  <div class="budget-stat">
+    <!-- 本月預算總覽 -->
+    <h2 data-zh="♡ 本月預算總覽" data-en="♡ Monthly Budget Overview">
+      ♡ 本月預算總覽
+    </h2>
 
-    <p>本月總預算</p>
+    <div class="budget-overview">
 
-    <h3 id="budgetTotal">$0</h3>
+      <div class="budget-stat">
+        <p data-zh="本月總預算" data-en="Total Budget">
+          本月總預算
+        </p>
+        <h3 id="budgetTotal">$0</h3>
+      </div>
 
-  </div>
+      <div class="budget-stat">
+        <p data-zh="本月已使用" data-en="Amount Used">
+          本月已使用
+        </p>
+        <h3 id="budgetUsed">$0</h3>
+      </div>
 
-  <div class="budget-stat">
+      <div class="budget-stat">
+        <p data-zh="剩餘預算" data-en="Remaining Budget">
+          剩餘預算
+        </p>
+        <h3 id="budgetRemaining">$0</h3>
+      </div>
 
-    <p>本月已使用</p>
+      <div class="budget-progress">
+        <div id="budgetProgressBar"></div>
+      </div>
 
-    <h3 id="budgetUsed">$0</h3>
+      <p id="budgetProgressText"
+        data-zh="目前尚未設定預算"
+        data-en="No budget has been set yet">
+        目前尚未設定預算
+      </p>
 
-  </div>
+    </div>
 
-  <div class="budget-stat">
-    <p>剩餘預算</p>
-    <h3 id="budgetRemaining">$0</h3>
-  </div>
-
-  <div class="budget-progress">
-    <div id="budgetProgressBar"></div>
-  </div>
-
-  <p id="budgetProgressText">目前尚未設定預算</p>
-
-</div>
+    <!-- 每月生活費設定 -->
     <div class="budget-form">
-      <h2>✎ 設定每月生活費</h2>
 
-      <label for="monthlyBudget">每月總預算</label>
+      <h2 data-zh="✎ 設定每月生活費" data-en="✎ Set Monthly Budget">
+        ✎ 設定每月生活費
+      </h2>
+
+      <label for="monthlyBudget"
+        data-zh="每月總預算" data-en="Monthly Total Budget">
+        每月總預算
+      </label>
+
       <input
         type="number"
         id="monthlyBudget"
         placeholder="例如：12000"
+        data-zh-placeholder="例如：12000"
+        data-en-placeholder="e.g. 12000"
         min="0"
       >
 
-      <button type="button" id="saveBudget">
+      <button type="button" id="saveBudget"
+        data-zh="＋ 儲存預算" data-en="＋ Save Budget">
         ＋ 儲存預算
       </button>
+
     </div>
 
   </div>
@@ -537,94 +674,107 @@
 </section>
 
 
+
 <!-- ===== 熱量管理頁面 ===== -->
 <section id="caloriePage" class="calorie-page" hidden>
 
   <div class="record-header">
-    <button type="button" id="calorieBackHome" class="back-button">
+    <button type="button" id="calorieBackHome" class="back-button"
+      data-zh="← 回到首頁" data-en="← Back to Home">
       ← 回到首頁
     </button>
 
     <p>MY DAILY NUTRITION</p>
-    <h1>我的熱量日記 ♡</h1>
-    <span>好好照顧自己，從每一餐開始</span>
+    <h1 data-zh="我的熱量日記 ♡" data-en="My Calorie Diary ♡">我的熱量日記 ♡</h1>
+    <span data-zh="好好照顧自己，從每一餐開始" data-en="Take care of yourself, one meal at a time">好好照顧自己，從每一餐開始</span>
   </div>
 
   <div class="calorie-content">
 
-<!-- 熱量日記日期切換 -->
-<div class="calorie-date-switcher">
+    <!-- 熱量日記日期切換 -->
+    <div class="calorie-date-switcher">
 
-  <button type="button" id="caloriePrevDay">
-    ← 前一天
-  </button>
+      <button type="button" id="caloriePrevDay"
+        data-zh="← 前一天" data-en="← Previous Day">
+        ← 前一天
+      </button>
 
-  <button type="button" id="calorieDateLabel" class="calorie-date-label">
-  選擇日期
-</button>
+      <button type="button" id="calorieDateLabel" class="calorie-date-label"
+        data-zh="選擇日期" data-en="Select Date">
+        選擇日期
+      </button>
 
-  <button type="button" id="calorieNextDay">
-    後一天 →
-  </button>
+      <button type="button" id="calorieNextDay"
+        data-zh="後一天 →" data-en="Next Day →">
+        後一天 →
+      </button>
 
-</div>
+    </div>
 
-<!-- 熱量日記月曆 -->
-<div id="calorieCalendar" class="calorie-calendar" hidden>
+    <!-- 熱量日記月曆 -->
+    <div id="calorieCalendar" class="calorie-calendar" hidden>
 
-  <div class="calorie-calendar-header">
-    <button type="button" id="calorieCalendarPrev">←</button>
+      <div class="calorie-calendar-header">
+        <button type="button" id="calorieCalendarPrev">←</button>
 
-    <h3 id="calorieCalendarMonth">2026 年 12 月</h3>
+        <h3 id="calorieCalendarMonth">2026 年 12 月</h3>
 
-    <button type="button" id="calorieCalendarNext">→</button>
-  </div>
+        <button type="button" id="calorieCalendarNext">→</button>
+      </div>
 
-  <div class="calorie-calendar-weekdays">
-    <span>日</span>
-    <span>一</span>
-    <span>二</span>
-    <span>三</span>
-    <span>四</span>
-    <span>五</span>
-    <span>六</span>
-  </div>
+      <div class="calorie-calendar-weekdays">
+        <span data-zh="日" data-en="Sun">日</span>
+        <span data-zh="一" data-en="Mon">一</span>
+        <span data-zh="二" data-en="Tue">二</span>
+        <span data-zh="三" data-en="Wed">三</span>
+        <span data-zh="四" data-en="Thu">四</span>
+        <span data-zh="五" data-en="Fri">五</span>
+        <span data-zh="六" data-en="Sat">六</span>
+      </div>
 
-  <div id="calorieCalendarDays" class="calorie-calendar-days"></div>
+      <div id="calorieCalendarDays" class="calorie-calendar-days"></div>
 
-</div>
+    </div>
 
     <div class="calorie-form">
-      <h2>✎ 設定每日熱量目標</h2>
+      <h2 data-zh="✎ 設定每日熱量目標" data-en="✎ Set Daily Calorie Goal">✎ 設定每日熱量目標</h2>
 
-      <label for="dailyCalorieGoal">每日目標熱量（大卡）</label>
+      <label for="dailyCalorieGoal"
+        data-zh="每日目標熱量（大卡）"
+        data-en="Daily Calorie Goal (kcal)">
+        每日目標熱量（大卡）
+      </label>
+
       <input
         type="number"
         id="dailyCalorieGoal"
         placeholder="例如：1800"
+        data-zh-placeholder="例如：1800"
+        data-en-placeholder="e.g. 1800"
         min="1"
       >
 
-      <button type="button" id="saveCalorieGoal">
+      <button type="button" id="saveCalorieGoal"
+        data-zh="＋ 儲存目標" data-en="＋ Save Goal">
         ＋ 儲存目標
       </button>
     </div>
 
     <div class="calorie-overview">
-      <h2>♡ 今日熱量總覽</h2>
+      <h2 data-zh="♡ 今日熱量總覽" data-en="♡ Today's Calorie Overview">♡ 今日熱量總覽</h2>
 
       <div class="calorie-stat">
-        <p>每日目標</p>
+        <p data-zh="每日目標" data-en="Daily Goal">每日目標</p>
         <h3 id="calorieGoal">0 kcal</h3>
       </div>
 
       <div class="calorie-stat">
-        <p>今日已攝取</p>
+        <p data-zh="今日已攝取" data-en="Consumed Today">今日已攝取</p>
         <h3 id="calorieConsumed">0 kcal</h3>
       </div>
 
       <div class="calorie-stat">
-        <p>剩餘熱量</p>
+        <p data-zh="剩餘熱量" data-en="Remaining Calories">剩餘熱量</p>
         <h3 id="calorieRemaining">0 kcal</h3>
       </div>
 
