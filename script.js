@@ -1070,6 +1070,7 @@ saveBudgetButton.addEventListener("click", () => {
 );
 
 renderBudget();
+updateHomeBudget();
 
 alert("本月預算已儲存成功！♡");
 });
