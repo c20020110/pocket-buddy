@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Buddy｜My Little Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="journal">
+
+    <!-- 手帳頁首 -->
+    <header class="journal-header">
+      <div class="header-tape"></div>
+      <div class="journal-brand">
+        <span class="brand-icon">🐻</span>
+        <span>MY LITTLE JOURNAL</span>
+      </div>
+      <div class="journal-date">
+        <span>MY DAILY LIFE</span>
+        <span class="level">⭐ LV.1 新手管家</span>
+      </div>
+    </header>
+
+    <!-- 歡迎區 -->
+    <section class="welcome">
+      <div class="welcome-tape"></div>
+      <div class="welcome-text">
+        <p class="small-text">Dear, Me ♡</p>
+        <h1>今天也要<br>好好生活！</h1>
+        <p>慢慢來也沒關係，<br>小熊會陪你一起努力 ✨</p>
+      </div>
+      <div class="mascot">
+        <span>🐻</span>
+        <div class="mascot-heart">♡</div>
+      </div>
+      <span class="doodle doodle-star">✳</span>
+      <span class="doodle doodle-flower">✿</span>
+    </section>
+
+    <!-- 預算手帳 -->
+    <section class="budget-card">
+      <div class="paper-label">💰 MY BUDGET</div>
+      <p class="budget-title">本月剩餘生活費</p>
+      <h2 id="remainingBudget">$10,000</h2>
+      <div class="budget-bar">
+        <div class="budget-progress"></div>
+      </div>
+      <p class="budget-note">✎ 把每一分錢都好好照顧</p>
+      <span class="budget-sticker">SAVE<br>♡</span>
+    </section>
+
+    <!-- 今日任務 -->
+    <section class="section task-section">
+      <div class="section-heading">
+        <span class="heading-icon">✎</span>
+        <div>
+          <p class="english-label">TODAY'S CHECKLIST</p>
+          <h2>今日小任務</h2>
+        </div>
+        <span class="heading-decoration">🌷</span>
+      </div>
+
+      <div class="task-paper">
+        <div class="task">
+          <span class="task-emoji">📝</span>
+          <div class="task-content">
+            <h3>完成今日記帳</h3>
+            <p>記錄今天的收入與支出</p>
+          </div>
+          <span class="task-status">□</span>
+        </div>
+
+        <div class="task">
+          <span class="task-emoji">🍱</span>
+          <div class="task-content">
+            <h3>決定今天三餐</h3>
+            <p>讓 AI 幫你安排餐點</p>
+          </div>
+          <span class="task-status">□</span>
+        </div>
+
+        <div class="task">
+          <span class="task-emoji">🥗</span>
+          <div class="task-content">
+            <h3>完成飲食紀錄</h3>
+            <p>看看今天吃了什麼</p>
+          </div>
+          <span class="task-status">□</span>
+        </div>
+
+        <span class="task-stamp">GOOD<br>DAY!</span>
+      </div>
+    </section>
+
+    <!-- 生活功能 -->
+    <section class="section feature-section">
+      <div class="section-heading">
+        <span class="heading-icon">♡</span>
+        <div>
+          <p class="english-label">LITTLE THINGS IN LIFE</p>
+          <h2>我的生活工具箱</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+
+        <button class="feature feature-yellow" data-page="記帳">
+          <span class="feature-tape"></span>
+          <span class="feature-emoji">💰</span>
+          <h3>每日記帳</h3>
+          <p>管理收入與支出</p>
+          <span class="feature-number">01</span>
+        </button>
+
+        <button class="feature feature-pink" data-page="預算">
+          <span class="feature-tape"></span>
+          <span class="feature-emoji">🐷</span>
+          <h3>預算規劃</h3>
+          <p>掌握每月生活費</p>
+          <span class="feature-number">02</span>
+        </button>
+
+        <button class="feature feature-green" data-page="三餐">
+          <span class="feature-tape"></span>
+          <span class="feature-emoji">🍱</span>
+          <h3>AI 三餐推薦</h3>
+          <p>今天吃什麼？</p>
+          <span class="feature-number">03</span>
+        </button>
+
+        <button class="feature feature-blue" data-page="熱量">
+          <span class="feature-tape"></span>
+          <span class="feature-emoji">🥑</span>
+          <h3>熱量管理</h3>
+          <p>記錄每日飲食</p>
+          <span class="feature-number">04</span>
+        </button>
+
+      </div>
+    </section>
+
+<!-- ===== 記帳獨立頁面 ===== -->
+<section id="recordPage" class="record-page" hidden>
+
+  <div class="record-header">
+    <button id="backHome" class="back-button">
+      ← 回到首頁
+    </button>
+
+    <p>MY LITTLE JOURNAL</p>
+    <h1>我的小帳本 ♡</h1>
+    <span>把生活中的每一筆都好好收藏</span>
+  </div>
+
+
+<!-- ===== 月份切換 ===== -->
+<div class="month-switcher">
+
+  <button type="button" id="prevMonth">
+    ←
+  </button>
+
+  <h2 id="currentMonthLabel">2026 年 12 月</h2>
+
+  <button type="button" id="nextMonth">
+    →
+  </button>
+
+</div>
+
+  <!-- 收支統計 -->
+  <div class="record-summary">
+
+    <div class="summary-item">
+      <p>本月收入</p>
+      <h2 id="totalIncome">$0</h2>
+    </div>
+
+    <div class="summary-item">
+      <p>本月支出</p>
+      <h2 id="totalExpense">$0</h2>
+    </div>
+
+    <div class="summary-item">
+      <p>本月結餘</p>
+      <h2 id="totalBalance">$0</h2>
+    </div>
+
+  </div>
+
+  <!-- 新增紀錄 -->
+  <div class="record-form">
+
+    <h2>✎ 新增一筆紀錄</h2>
+
+    <div class="record-type">
+      <button type="button" id="expenseType" class="active">
+        支出
+      </button>
+
+      <button type="button" id="incomeType">
+        收入
+      </button>
+    </div>
+
+    <label for="recordAmount">金額</label>
+    <input
+      type="number"
+      id="recordAmount"
+      placeholder="請輸入金額"
+      min="1"
+    >
+
+    <label for="recordCategory">分類</label>
+    <select id="recordCategory">
+      <option value="飲食">飲食</option>
+      <option value="交通">交通</option>
+      <option value="購物">購物</option>
+      <option value="娛樂">娛樂</option>
+      <option value="生活">生活用品</option>
+      <option value="學習">學習</option>
+      <option value="其他">其他</option>
+    </select>
+
+  <label>日期</label>
+
+<div class="custom-calendar">
+  <button type="button" id="calendarToggle" class="calendar-toggle">
+    <span>♡</span>
+    <span id="selectedDateLabel">選擇日期</span>
+    <span>▾</span>
+  </button>
+
+  <div id="calendarPopup" class="calendar-popup" hidden>
+    <div class="calendar-header">
+      <button type="button" id="calendarPrev">←</button>
+      <h3 id="calendarMonth"></h3>
+      <button type="button" id="calendarNext">→</button>
+    </div>
+
+    <div class="calendar-weekdays">
+      <span>日</span>
+      <span>一</span>
+      <span>二</span>
+      <span>三</span>
+      <span>四</span>
+      <span>五</span>
+      <span>六</span>
+    </div>
+
+    <div id="calendarDays" class="calendar-days"></div>
+  </div>
+</div>
+
+<input type="date" id="recordDate" hidden>
+
+    <label for="recordNote">備註</label>
+    <input
+      type="text"
+      id="recordNote"
+      placeholder="例如：午餐、搭公車"
+    >
+
+<!-- 飲食熱量欄位 -->
+<div id="calorieFields" hidden>
+
+  <label for="calorieFoodName">餐點名稱</label>
+  <input
+    type="text"
+    id="calorieFoodName"
+    placeholder="例如：雞腿便當、珍珠奶茶"
+  >
+
+<button type="button" id="estimateCalories">
+  ✦ 估算熱量
+</button>
+
+  <label for="recordCalories">熱量（大卡）</label>
+  <input
+    type="number"
+    id="recordCalories"
+    placeholder="估算後可自行修改"
+    min="0"
+  >
+
+</div>
+
+    <button type="button" id="saveRecord">
+      ＋ 儲存紀錄
+    </button>
+
+  </div>
+
+  <!-- 紀錄清單 -->
+
+<!-- ===== 消費分類分析 ===== -->
+<div class="category-analysis" id="analysis">
+
+  <h2>♡ 本月消費分析</h2>
+
+  <div class="analysis-total">
+    <p>本月總支出</p>
+    <h3 id="analysisTotal">$0</h3>
+  </div>
+
+  <div id="categoryList">
+    <p>目前還沒有消費紀錄 ♡</p>
+  </div>
+
+</div>
+
+  <div class="record-list">
+    <h2>我的收支紀錄</h2>
+    <div id="recordList">
+      <p>目前還沒有紀錄 ♡</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ===== AI 三餐推薦頁面 ===== -->
+<section id="mealPage" class="meal-page" hidden>
+
+  <div class="record-header">
+    <button type="button" id="mealBackHome" class="back-button">
+      ← 回到首頁
+    </button>
+
+    <p>MY DAILY MEALS</p>
+    <h1>今天吃什麼？ 🍱</h1>
+    <span>讓小管家幫你安排美好的一餐</span>
+  </div>
+
+  <div class="meal-content">
+
+    <div class="meal-form">
+      <h2>♡ 今天的飲食計畫</h2>
+
+      <label for="mealBudget">今日餐費預算</label>
+      <input
+        type="number"
+        id="mealBudget"
+        placeholder="例如：200"
+        min="1"
+      >
+
+      <label for="mealPreference">今天想吃什麼類型？</label>
+      <select id="mealPreference">
+        <option value="不限">都可以，幫我決定</option>
+        <option value="中式">中式料理</option>
+        <option value="日式">日式料理</option>
+        <option value="韓式">韓式料理</option>
+        <option value="西式">西式料理</option>
+        <option value="輕食">清爽輕食</option>
+      </select>
+
+      <label for="mealNote">不吃的食物或其他需求</label>
+      <input
+        type="text"
+        id="mealNote"
+        placeholder="例如：不吃辣、不吃牛肉"
+      >
+
+      <button type="button" id="recommendMeal">
+        ✦ 幫我推薦餐點
+      </button>
+    </div>
+
+    
+<!-- 我的食物資料庫 -->
+<div class="custom-food-section">
+
+  <h2>♡ 我的食物收藏</h2>
+  <p>收藏自己喜歡的食物，記錄每份食物的熱量。</p>
+
+  <div class="custom-food-form">
+
+    <label for="customFoodName">食物名稱</label>
+    <input
+      type="text"
+      id="customFoodName"
+      placeholder="例如：鮪魚蛋餅"
+    >
+
+    <label for="customFoodCalories">每份熱量（大卡）</label>
+    <input
+      type="number"
+      id="customFoodCalories"
+      placeholder="例如：350"
+      min="0"
+    >
+
+    <label for="customFoodType">食物分類</label>
+    <select id="customFoodType">
+      <option value="中式">中式</option>
+      <option value="日式">日式</option>
+      <option value="韓式">韓式</option>
+      <option value="西式">西式</option>
+      <option value="輕食">輕食</option>
+      <option value="飲品">飲品</option>
+      <option value="其他">其他</option>
+    </select>
+
+    <button type="button" id="addCustomFood">
+      ＋ 收藏這項食物
+    </button>
+
+  </div>
+
+ <button
+  type="button"
+  id="toggleCustomFood"
+  class="custom-food-toggle"
+>
+  <span>已收藏食物</span>
+  <span id="customFoodArrow">⌄</span>
+</button>
+
+<div id="customFoodList" class="custom-food-list" hidden></div>
+
+</div>
+
+<div id="mealResult"></div>
+
+
+  </div>
+</section>
+
+
+<!-- 預算規劃頁面 -->
+<section id="budgetPage" class="budget-page" hidden>
+
+  <div class="record-header">
+    <button type="button" id="budgetBackHome" class="back-button">
+      ← 回到首頁
+    </button>
+
+    <p>MY MONTHLY PLAN</p>
+    <h1>我的預算本 ♡</h1>
+    <span>好好安排每一分生活費</span>
+  </div>
+
+  <div class="budget-content">
+<!-- 預算使用狀況 -->
+
+
+<!-- 分類預算設定 -->
+<div class="category-budget">
+
+  <h2>♡ 我的分類預算</h2>
+
+  <label for="budgetCategory">選擇消費分類</label>
+  <select id="budgetCategory">
+    <option value="飲食">飲食</option>
+    <option value="交通">交通</option>
+    <option value="購物">購物</option>
+    <option value="娛樂">娛樂</option>
+    <option value="生活">生活用品</option>
+    <option value="學習">學習</option>
+    <option value="其他">其他</option>
+  </select>
+
+  <label for="categoryBudgetAmount">分類預算金額</label>
+  <input
+    type="number"
+    id="categoryBudgetAmount"
+    placeholder="請輸入預算金額"
+    min="1"
+  >
+
+  <button type="button" id="saveCategoryBudget">
+    ＋ 儲存分類預算
+  </button>
+
+  <div id="categoryBudgetList">
+    <p>目前還沒有分類預算</p>
+  </div>
+
+</div>
+
+  <h2>♡ 本月預算總覽</h2>
+
+<div class="budget-overview">
+  <div class="budget-stat">
+
+    <p>本月總預算</p>
+
+    <h3 id="budgetTotal">$0</h3>
+
+  </div>
+
+  <div class="budget-stat">
+
+    <p>本月已使用</p>
+
+    <h3 id="budgetUsed">$0</h3>
+
+  </div>
+
+  <div class="budget-stat">
+    <p>剩餘預算</p>
+    <h3 id="budgetRemaining">$0</h3>
+  </div>
+
+  <div class="budget-progress">
+    <div id="budgetProgressBar"></div>
+  </div>
+
+  <p id="budgetProgressText">目前尚未設定預算</p>
+
+</div>
+    <div class="budget-form">
+      <h2>✎ 設定每月生活費</h2>
+
+      <label for="monthlyBudget">每月總預算</label>
+      <input
+        type="number"
+        id="monthlyBudget"
+        placeholder="例如：12000"
+        min="0"
+      >
+
+      <button type="button" id="saveBudget">
+        ＋ 儲存預算
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===== 熱量管理頁面 ===== -->
+<section id="caloriePage" class="calorie-page" hidden>
+
+  <div class="record-header">
+    <button type="button" id="calorieBackHome" class="back-button">
+      ← 回到首頁
+    </button>
+
+    <p>MY DAILY NUTRITION</p>
+    <h1>我的熱量日記 ♡</h1>
+    <span>好好照顧自己，從每一餐開始</span>
+  </div>
+
+  <div class="calorie-content">
+
+<!-- 熱量日記日期切換 -->
+<div class="calorie-date-switcher">
+
+  <button type="button" id="caloriePrevDay">
+    ← 前一天
+  </button>
+
+  <button type="button" id="calorieDateLabel" class="calorie-date-label">
+  選擇日期
+</button>
+
+  <button type="button" id="calorieNextDay">
+    後一天 →
+  </button>
+
+</div>
+
+<!-- 熱量日記月曆 -->
+<div id="calorieCalendar" class="calorie-calendar" hidden>
+
+  <div class="calorie-calendar-header">
+    <button type="button" id="calorieCalendarPrev">←</button>
+
+    <h3 id="calorieCalendarMonth">2026 年 12 月</h3>
+
+    <button type="button" id="calorieCalendarNext">→</button>
+  </div>
+
+  <div class="calorie-calendar-weekdays">
+    <span>日</span>
+    <span>一</span>
+    <span>二</span>
+    <span>三</span>
+    <span>四</span>
+    <span>五</span>
+    <span>六</span>
+  </div>
+
+  <div id="calorieCalendarDays" class="calorie-calendar-days"></div>
+
+</div>
+
+    <div class="calorie-form">
+      <h2>✎ 設定每日熱量目標</h2>
+
+      <label for="dailyCalorieGoal">每日目標熱量（大卡）</label>
+      <input
+        type="number"
+        id="dailyCalorieGoal"
+        placeholder="例如：1800"
+        min="1"
+      >
+
+      <button type="button" id="saveCalorieGoal">
+        ＋ 儲存目標
+      </button>
+    </div>
+
+    <div class="calorie-overview">
+      <h2>♡ 今日熱量總覽</h2>
+
+      <div class="calorie-stat">
+        <p>每日目標</p>
+        <h3 id="calorieGoal">0 kcal</h3>
+      </div>
+
+      <div class="calorie-stat">
+        <p>今日已攝取</p>
+        <h3 id="calorieConsumed">0 kcal</h3>
+      </div>
+
+      <div class="calorie-stat">
+        <p>剩餘熱量</p>
+        <h3 id="calorieRemaining">0 kcal</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- 手帳頁尾 -->
+    <footer class="journal-footer">
+      <span>✿</span>
+      <p>End of today's page</p>
+      <span>♡</span>
+      <small>Made with love · Pocket Buddy</small>
+    </footer>
+
+  </main>
+
+  <!-- 底部導覽 -->
+  <nav class="bottom-nav">
+    <a class="active" href="#">🏠<span>首頁</span></a>
+    <a href="#accounting">💰<span>記帳</span></a>
+    <a href="#meals">🍱<span>三餐</span></a>
+    <a href="#calories">🌿<span>熱量</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

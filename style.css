@@ -1,0 +1,2616 @@
+
+/* ===== 基本設定 ===== */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #fffaf0;
+  --paper: #fffdf7;
+  --yellow: #f7e5a8;
+  --brown: #80634d;
+  --dark: #66503e;
+  --pink: #f8d9d5;
+  --green: #dce9d5;
+  --blue: #dce9ef;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px 110px;
+  background-color: #f4eadb;
+  background-image:
+    radial-gradient(#dfcfb8 0.7px, transparent 0.7px);
+  background-size: 13px 13px;
+  color: var(--dark);
+  font-family: "Microsoft JhengHei", sans-serif;
+}
+
+/* ===== 手帳主紙張 ===== */
+.journal {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 36px;
+  background: var(--paper);
+  border: 1px solid #eadcc9;
+  border-radius: 5px;
+  box-shadow: 5px 8px 22px #9d806322;
+  overflow: hidden;
+}
+
+.journal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 1px;
+  background: #f2d9d0;
+}
+
+/* ===== 頁首 ===== */
+.journal-header {
+  position: relative;
+  padding: 10px 12px 25px;
+  border-bottom: 2px dashed #e9d9c5;
+}
+
+.header-tape {
+  position: absolute;
+  width: 95px;
+  height: 24px;
+  background: #f4dfa5aa;
+  top: -25px;
+  left: 42%;
+  transform: rotate(-4deg);
+}
+
+.journal-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  font-size: 30px;
+}
+
+.journal-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #ad9278;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.level {
+  padding: 6px 12px;
+  background: #f8edcf;
+  border-radius: 20px;
+  color: #9b7952;
+  letter-spacing: 0;
+}
+
+/* ===== 歡迎區 ===== */
+.welcome {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 205px;
+  margin: 28px 0;
+  padding: 26px;
+  background: #fff3d8;
+  border-radius: 4px 18px 5px 15px;
+  transform: rotate(-0.5deg);
+}
+
+.welcome-tape {
+  position: absolute;
+  top: -11px;
+  left: 40%;
+  width: 90px;
+  height: 24px;
+  background: #eac9b5aa;
+  transform: rotate(3deg);
+}
+
+.small-text {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #b58b70;
+  font-size: 16px;
+}
+
+.welcome h1 {
+  margin: 8px 0;
+  font-size: 29px;
+  line-height: 1.5;
+  color: #75583f;
+}
+
+.welcome-text > p:last-child {
+  color: #9c8068;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.mascot {
+  position: relative;
+  margin-right: 10px;
+}
+
+.mascot span {
+  display: block;
+  font-size: 91px;
+  filter: drop-shadow(3px 5px 2px #a8896522);
+}
+
+.mascot-heart {
+  position: absolute;
+  right: -4px;
+  top: 5px;
+  color: #dc998e;
+  font-size: 30px;
+}
+
+.doodle {
+  position: absolute;
+  color: #d4a46d;
+}
+
+.doodle-star {
+  top: 22px;
+  right: 28%;
+  font-size: 23px;
+}
+
+.doodle-flower {
+  bottom: 20px;
+  right: 20px;
+  font-size: 27px;
+  color: #d99b9c;
+}
+
+/* ===== 預算貼紙 ===== */
+.budget-card {
+  position: relative;
+  margin: 35px 8px;
+  padding: 25px 27px;
+  background: #e9e4cf;
+  border-radius: 3px 15px 4px 13px;
+  transform: rotate(0.7deg);
+}
+
+.paper-label {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #fff9e8;
+  color: #a18560;
+  font-size: 12px;
+  transform: rotate(-2deg);
+}
+
+.budget-title {
+  margin: 18px 0 5px;
+  color: #88755b;
+  font-size: 14px;
+}
+
+.budget-card h2 {
+  margin: 5px 0 17px;
+  color: #6f6349;
+  font-family: Georgia, serif;
+  font-size: 35px;
+}
+
+.budget-bar {
+  width: 82%;
+  height: 9px;
+  background: #fffaf0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.budget-progress {
+  width: 0%;
+  height: 100%;
+  background: #80604a;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+.budget-note {
+  margin-top: 13px;
+  font-size: 12px;
+  color: #9b876b;
+}
+
+.budget-sticker {
+  position: absolute;
+  right: 28px;
+  top: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #f4d4c9;
+  color: #a87564;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  transform: rotate(9deg);
+}
+
+/* ===== 區塊標題 ===== */
+.section {
+  margin: 42px 5px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #f7e4d8;
+  border-radius: 50%;
+  color: #b17c68;
+  font-size: 22px;
+}
+
+.english-label {
+  margin: 0 0 3px;
+  font-family: Georgia, serif;
+  color: #b99b7c;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #765b45;
+  font-size: 19px;
+}
+
+.heading-decoration {
+  margin-left: auto;
+  font-size: 23px;
+}
+
+/* ===== 今日任務 ===== */
+.task-paper {
+  position: relative;
+  padding: 22px 20px;
+  background: #fff8e9;
+  border: 1px dashed #e6d4b8;
+  transform: rotate(-0.4deg);
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px dashed #e7d9c8;
+}
+
+.task:last-of-type {
+  border-bottom: none;
+}
+
+.task-emoji {
+  font-size: 22px;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: #765b45;
+}
+
+.task p {
+  margin: 0;
+  font-size: 11px;
+  color: #ad957d;
+}
+
+.task-status {
+  font-size: 21px;
+  color: #c4a887;
+}
+
+.task-stamp {
+  position: absolute;
+  right: 8px;
+  bottom: -13px;
+  padding: 8px;
+  background: #f5d9d0;
+  color: #b17c68;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  text-align: center;
+  transform: rotate(10deg);
+  border-radius: 50%;
+}
+
+/* ===== 生活工具箱 ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 8px 5px;
+}
+
+.feature {
+  position: relative;
+  min-height: 150px;
+  padding: 20px 15px;
+  border: none;
+  border-radius: 3px 12px 4px 10px;
+  color: #765b45;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow: 3px 7px 12px #9d806622;
+}
+
+.feature-yellow {
+  background: #fff0c9;
+  transform: rotate(-1.5deg);
+}
+
+.feature-pink {
+  background: #f8e0dc;
+  transform: rotate(1.5deg);
+}
+
+.feature-green {
+  background: #e5eddc;
+  transform: rotate(1deg);
+}
+
+.feature-blue {
+  background: #e2edf0;
+  transform: rotate(-1deg);
+}
+
+.feature-tape {
+  position: absolute;
+  width: 55px;
+  height: 17px;
+  top: -7px;
+  left: 35%;
+  background: #ffffff88;
+  transform: rotate(-3deg);
+}
+
+.feature-emoji {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 29px;
+}
+
+.feature h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 11px;
+  color: #9c8068;
+}
+
+.feature-number {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: #b99c7f;
+}
+
+/* ===== 頁尾 ===== */
+.journal-footer {
+  margin-top: 50px;
+  padding: 22px 0 5px;
+  border-top: 2px dashed #e9d9c5;
+  text-align: center;
+  color: #b79b80;
+}
+
+.journal-footer span {
+  margin: 0 10px;
+  color: #d6a39b;
+}
+
+.journal-footer p {
+  display: inline-block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.journal-footer small {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ===== 底部導覽 ===== */
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 15px;
+  display: flex;
+  justify-content: space-around;
+  width: min(450px, calc(100% - 30px));
+  padding: 12px 10px;
+  background: #fffdf7ee;
+  border: 1px solid #eadcc9;
+  border-radius: 25px;
+  box-shadow: 0 5px 18px #80634d22;
+  transform: translateX(-50%);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #a58b70;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.bottom-nav a span {
+  font-size: 10px;
+}
+
+.bottom-nav a.active {
+  color: #bd8874;
+  font-weight: bold;
+}
+
+/* ===== 手機版 ===== */
+@media (max-width: 520px) {
+  body {
+    padding: 15px 9px 100px;
+  }
+
+  .journal {
+    padding: 25px 24px;
+  }
+
+  .journal::before {
+    left: 13px;
+  }
+
+  .journal-brand {
+    font-size: 17px;
+  }
+
+  .journal-date {
+    font-size: 9px;
+  }
+
+  .welcome {
+    min-height: 175px;
+    padding: 18px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+
+  .mascot span {
+    font-size: 67px;
+  }
+
+  .budget-card {
+    padding: 20px;
+    margin: 30px 3px;
+  }
+
+  .budget-sticker {
+    width: 52px;
+    height: 52px;
+    right: 15px;
+    top: 30px;
+    font-size: 10px;
+  }
+
+  .feature-grid {
+    gap: 13px;
+  }
+
+  .feature {
+    min-height: 140px;
+    padding: 17px 11px;
+  }
+
+  .feature h3 {
+    font-size: 13px;
+  }
+
+  .feature p {
+    font-size: 10px;
+  }
+
+  .task-paper {
+    padding: 15px 12px;
+  }
+
+  .task {
+    gap: 8px;
+  }
+
+  .task h3 {
+    font-size: 12px;
+  }
+
+  .task p {
+    font-size: 10px;
+  }
+}
+
+/* ===== Pocket Buddy：精緻紙質感升級 ===== */
+
+/* 背景：暖色紙纖維 */
+body {
+  background-color: #e9dfce;
+  background-image:
+    radial-gradient(#cbbda9 0.65px, transparent 0.65px),
+    radial-gradient(#ffffff 0.5px, transparent 0.5px);
+  background-size: 9px 9px, 13px 13px;
+}
+
+/* 主手帳紙張 */
+.journal {
+  background-color: #fffdf6;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(160, 135, 105, 0.025) 4px
+    ),
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(222, 199, 159, 0.13),
+      transparent 45%
+    );
+  border: 1px solid #e8dcc9;
+  box-shadow:
+    0 2px 3px #80634d12,
+    0 10px 25px #80634d20,
+    0 25px 45px #80634d12,
+    inset 0 0 35px rgba(184, 154, 117, 0.07);
+}
+
+/* 手帳內側紙張邊線 */
+.journal::before {
+  background: rgba(215, 157, 143, 0.28);
+}
+
+/* 頁首紙膠帶 */
+.header-tape {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #ead5a9cc,
+      #ead5a9cc 4px,
+      #f5e8c8cc 4px,
+      #f5e8c8cc 8px
+    );
+  box-shadow: 0 2px 4px #80634d18;
+}
+
+/* 歡迎區：獨立一張拼貼紙 */
+.welcome {
+  background-color: #fff2d8;
+  background-image:
+    radial-gradient(#d7bd91 0.6px, transparent 0.6px);
+  background-size: 8px 8px;
+  box-shadow:
+    2px 4px 8px #9b795222,
+    inset 0 0 15px #e9cda522;
+  border: 1px solid #f0dfbd;
+}
+
+/* 熊熊增加立體貼紙感 */
+.mascot span {
+  filter:
+    drop-shadow(2px 3px 0 #fffdf4)
+    drop-shadow(3px 5px 3px #80634d35);
+}
+
+/* 預算區：像一張厚磅便條紙 */
+.budget-card {
+  background-color: #eee7d4;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 5px,
+      rgba(151, 125, 91, 0.035) 6px
+    );
+  border: 1px solid #e1d6bd;
+  box-shadow:
+    2px 4px 8px #80634d20,
+    inset 0 0 18px #c8b99520;
+}
+
+/* 任務區：帶有淡淡橫線的紙張 */
+.task-paper {
+  background-color: #fffaf0;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 32px,
+      rgba(195, 168, 139, 0.17) 33px
+    );
+  border: 1px solid #eadcc8;
+  box-shadow:
+    2px 5px 10px #80634d15,
+    inset 0 0 20px #e9d8bb18;
+}
+
+/* 任務分隔線更自然 */
+.task {
+  border-bottom: 1px dashed #dfcdb7;
+}
+
+/* 四張便利貼 */
+.feature {
+  border: 1px solid rgba(160, 128, 97, 0.12);
+  box-shadow:
+    2px 4px 7px #80634d16,
+    inset 0 0 12px #ffffff55;
+  border-radius: 2px 8px 3px 6px;
+}
+
+/* 便利貼上的膠帶 */
+.feature-tape {
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 1px 3px #80634d18;
+  backdrop-filter: blur(1px);
+}
+
+/* 底部導覽也像一張小紙卡 */
+.bottom-nav {
+  background: #fffdf4;
+  border: 1px solid #e8dcc9;
+  box-shadow:
+    0 4px 8px #80634d12,
+    0 8px 20px #80634d22;
+}
+
+/* 頁尾 */
+.journal-footer {
+  border-top: 1px dashed #d9c7ae;
+}
+
+/* 按鈕互動 */
+.feature:active {
+  transform: scale(0.97);
+}
+
+/* =================================
+   POCKET BUDDY
+   Vintage Scrapbook Edition
+================================= */
+
+/* 1. 復古桌面背景 */
+body {
+  background-color: #e9dfca;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(120, 95, 65, 0.025) 0px,
+      rgba(120, 95, 65, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      2deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  background-attachment: fixed;
+}
+
+/* 2. 主手帳：舊紙張質感 */
+.journal {
+  background-color: #f7f0e3;
+  background-image:
+    radial-gradient(ellipse at 10% 5%, #fffdf3 0%, transparent 40%),
+    radial-gradient(ellipse at 95% 90%, #e8dac3 0%, transparent 42%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 4px,
+      rgba(130, 98, 64, 0.025) 5px
+    );
+  border: 1px solid #d7c5a9;
+  box-shadow:
+    0 2px 3px #6d513222,
+    0 12px 25px #6d513233,
+    0 30px 55px #6d513222,
+    inset 0 0 35px rgba(148, 111, 72, 0.09);
+}
+
+/* 3. 頁首復古字體 */
+.journal-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #71543a;
+  letter-spacing: 2.5px;
+}
+
+.journal-header {
+  border-bottom: 1px dashed #bca586;
+}
+
+.journal-date {
+  color: #a18869;
+}
+
+/* 4. 牛皮紙膠帶 */
+.header-tape {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #c7a77a,
+      #c7a77a 5px,
+      #ddc49b 5px,
+      #ddc49b 10px
+    );
+  opacity: 0.82;
+  box-shadow: 0 2px 5px #5f442522;
+}
+
+.welcome-tape {
+  background: #c9a987bb;
+  box-shadow: 0 2px 4px #6d513222;
+}
+
+/* 5. 歡迎區：復古日記紙 */
+.welcome {
+  background-color: #eee0c8;
+  background-image:
+    radial-gradient(#c8ae89 0.55px, transparent 0.7px);
+  background-size: 8px 8px;
+  border: 1px solid #ddc9a9;
+  border-radius: 2px;
+  box-shadow:
+    3px 5px 9px #74573a20,
+    inset 0 0 25px #b99b7120;
+}
+
+.welcome h1 {
+  color: #654a32;
+  font-family: "Microsoft JhengHei", serif;
+}
+
+.welcome-text > p:last-child {
+  color: #927657;
+}
+
+.small-text {
+  color: #a47b58;
+}
+
+/* 6. 熊熊變成紙貼紙 */
+.mascot span {
+  filter:
+    drop-shadow(0 2px 0 #fffaf0)
+    drop-shadow(2px 5px 3px #654a3244);
+}
+
+.mascot-heart {
+  color: #b87d6a;
+}
+
+/* 7. 預算區：復古牛皮便條紙 */
+.budget-card {
+  background-color: #e5d3b5;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 5px,
+      rgba(111, 81, 51, 0.045) 6px
+    );
+  border: 1px solid #cbb48f;
+  border-radius: 2px;
+  box-shadow:
+    3px 5px 9px #60462c22,
+    inset 0 0 20px #b99a7022;
+}
+
+.paper-label {
+  background: #f9f0dd;
+  color: #886847;
+  border: 1px solid #dfcbaa;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+}
+
+.budget-title {
+  color: #856b4c;
+}
+
+.budget-card h2 {
+  color: #62472f;
+}
+
+.budget-bar {
+  background: #f7edda;
+}
+
+.budget-progress {
+  background: #9b7953;
+}
+
+.budget-note {
+  color: #967b5d;
+}
+
+.budget-sticker {
+  background: #cda995;
+  color: #fff8e9;
+  border: 2px dashed #f6e5d5;
+  box-shadow: 2px 3px 5px #60462c22;
+}
+
+/* 8. 區塊標題：復古印刷感 */
+.english-label {
+  color: #a18462;
+  font-family: Georgia, serif;
+  letter-spacing: 2.2px;
+}
+
+.section-heading h2 {
+  color: #674b32;
+  letter-spacing: 1px;
+}
+
+.heading-icon {
+  background: #e6d4b8;
+  color: #8b6947;
+  border: 1px solid #d4bea0;
+}
+
+/* 9. 任務清單：復古橫線紙 */
+.task-paper {
+  background-color: #fbf5e8;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(156, 126, 91, 0.17) 32px
+    );
+  border: 1px solid #d9c7aa;
+  box-shadow:
+    3px 5px 10px #6c50331c,
+    inset 0 0 20px #c9ae8420;
+}
+
+.task {
+  border-bottom: 1px dashed #d4c0a2;
+}
+
+.task h3 {
+  color: #6d5137;
+}
+
+.task p {
+  color: #a18a6c;
+}
+
+.task-status {
+  color: #a88b65;
+}
+
+.task-stamp {
+  background: #b77e69;
+  color: #fff4e5;
+  border: 2px dashed #f5dfca;
+  box-shadow: 2px 3px 5px #654a3222;
+}
+
+/* 10. 四張復古拼貼便利貼 */
+.feature {
+  border: 1px solid rgba(111, 79, 48, 0.2);
+  box-shadow:
+    2px 4px 7px #61472d20,
+    inset 0 0 15px #ffffff55;
+  border-radius: 2px;
+}
+
+.feature-yellow {
+  background-color: #eddfbd;
+  background-image: radial-gradient(#c9ad7d 0.5px, transparent 0.6px);
+  background-size: 8px 8px;
+}
+
+.feature-pink {
+  background-color: #ead2c5;
+  background-image: radial-gradient(#c59d8d 0.5px, transparent 0.6px);
+  background-size: 8px 8px;
+}
+
+.feature-green {
+  background-color: #dce0ca;
+  background-image: radial-gradient(#aeb594 0.5px, transparent 0.6px);
+  background-size: 8px 8px;
+}
+
+.feature-blue {
+  background-color: #d9dfdc;
+  background-image: radial-gradient(#a8b6ad 0.5px, transparent 0.6px);
+  background-size: 8px 8px;
+}
+
+.feature h3 {
+  color: #654a32;
+}
+
+.feature p {
+  color: #8d765d;
+}
+
+.feature-number {
+  color: #a68b6a;
+  font-family: Georgia, serif;
+}
+
+/* 11. 紙膠帶與貼紙 */
+.feature-tape {
+  background: rgba(190, 157, 112, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 3px #61472d16;
+}
+
+.feature:hover {
+  box-shadow: 4px 8px 12px #61472d2b;
+}
+
+/* 12. 頁尾 */
+.journal-footer {
+  border-top: 1px dashed #bda687;
+  color: #9c8060;
+}
+
+.journal-footer span {
+  color: #a97861;
+}
+
+/* 13. 底部導覽 */
+.bottom-nav {
+  background: #f8f0e2ee;
+  border: 1px solid #d8c5a7;
+  box-shadow:
+    0 4px 8px #654a3220,
+    0 9px 20px #654a3220;
+}
+
+.bottom-nav a {
+  color: #967a59;
+}
+
+.bottom-nav a.active {
+  color: #a36e57;
+}
+
+/* 14. 細節互動 */
+.feature:active {
+  transform: scale(0.97);
+}
+
+/* 15. 手機版 */
+@media (max-width: 520px) {
+  .journal {
+    background-color: #f7f0e3;
+  }
+
+  .welcome {
+    background-color: #eee0c8;
+  }
+
+  .feature {
+    box-shadow: 2px 3px 6px #61472d20;
+  }
+}
+
+/* =====================================
+   POCKET BUDDY - REAL JUNK JOURNAL
+   復古紙張拼貼版
+===================================== */
+
+.journal {
+  isolation: isolate;
+  background-color: #f4ead7;
+  background-image:
+    radial-gradient(ellipse at 15% 20%, #fff9e9 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, #e4d2b5 0%, transparent 55%);
+  border: 1px solid #d2bea0;
+  box-shadow: 3px 5px 0 #c7b394, 5px 12px 25px #59432e35;
+}
+
+/* 紙張纖維與細微雜點 */
+.welcome,
+.budget-card,
+.task-paper,
+.feature {
+  position: relative;
+  background-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* 撕紙邊緣：歡迎信紙 */
+.welcome {
+  border: none;
+  border-radius: 0;
+  transform: rotate(-1.2deg);
+  clip-path: polygon(
+    1% 2%, 12% 1%, 24% 2%, 37% 0%,
+    52% 2%, 65% 1%, 80% 2%, 99% 0%,
+    98% 96%, 86% 98%, 73% 97%, 59% 100%,
+    44% 98%, 28% 100%, 13% 98%, 1% 99%
+  );
+  filter: drop-shadow(3px 5px 3px #6c50332c);
+  background-color: #f6e8cd;
+}
+
+.welcome-tape {
+  z-index: 2;
+  background: repeating-linear-gradient(
+    45deg,
+    #c3a477aa 0 5px,
+    #e0c69caa 5px 10px
+  );
+  box-shadow: 0 2px 4px #634a3025;
+}
+
+/* 預算：牛皮紙便條 */
+.budget-card {
+  margin: 38px 15px;
+  padding: 28px;
+  background-color: #d9c09a;
+  border: none;
+  border-radius: 0;
+  transform: rotate(1.4deg);
+  clip-path: polygon(
+    0 2%, 15% 0%, 31% 2%, 48% 0%,
+    65% 2%, 82% 0%, 100% 2%,
+    99% 98%, 81% 100%, 65% 98%,
+    49% 100%, 32% 98%, 16% 100%, 1% 98%
+  );
+  filter: drop-shadow(3px 5px 3px #59432e30);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+}
+
+.budget-card::after {
+  content: "POSTAGE";
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  padding: 5px 8px;
+  border: 1px dashed #96734f;
+  color: #96734f;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  transform: rotate(-12deg);
+  opacity: .7;
+}
+
+/* 任務：復古信紙 */
+.task-paper {
+  padding: 24px 20px;
+  background-color: #fbf4e5;
+  border: none;
+  border-left: 2px solid #d8a99b;
+  border-radius: 0;
+  transform: rotate(.5deg);
+  box-shadow: 3px 5px 8px #59432e25;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      #cbb99c70 32px
+    );
+}
+
+.task-paper::before {
+  content: "";
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  left: 40%;
+  top: -10px;
+  background: #c6a77cbb;
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 4px #59432e20;
+}
+
+/* 功能區：不規則剪貼紙 */
+.feature-grid {
+  gap: 25px 19px;
+  padding: 14px 8px;
+}
+
+.feature {
+  min-height: 155px;
+  border: none;
+  border-radius: 0;
+  padding: 22px 16px;
+  box-shadow: 3px 5px 6px #59432e25;
+  clip-path: polygon(
+    0 2%, 12% 1%, 25% 2%, 40% 0%,
+    58% 2%, 74% 0%, 100% 2%,
+    99% 98%, 80% 100%, 63% 98%,
+    45% 100%, 25% 98%, 1% 100%
+  );
+}
+
+/* 每張紙有自己的方向 */
+.feature-yellow {
+  transform: rotate(-2deg);
+  background-color: #ead7ad;
+}
+
+.feature-pink {
+  transform: rotate(2deg);
+  background-color: #e6c9b8;
+}
+
+.feature-green {
+  transform: rotate(1.5deg);
+  background-color: #d9d8bd;
+}
+
+.feature-blue {
+  transform: rotate(-1.5deg);
+  background-color: #d4d9d2;
+}
+
+/* 紙膠帶變得更像半透明實體 */
+.feature-tape {
+  height: 23px;
+  width: 65px;
+  background: #c5a77b99;
+  border: 1px solid #fff4dc66;
+  box-shadow: 0 2px 3px #59432e22;
+  transform: rotate(-5deg);
+}
+
+/* 功能紙片上的手寫編號 */
+.feature-number {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #927653;
+}
+
+/* 郵票式標題裝飾 */
+.section-heading {
+  position: relative;
+  padding: 9px 12px;
+  background: #e8dcc5;
+  width: fit-content;
+  transform: rotate(-1deg);
+  box-shadow: 2px 3px 4px #59432e17;
+}
+
+.section-heading::after {
+  content: "✦";
+  position: absolute;
+  right: -13px;
+  top: -12px;
+  color: #ad7e5f;
+  font-size: 18px;
+}
+
+/* 手帳底部 */
+.journal-footer {
+  padding-top: 25px;
+  border-top: 1px dashed #bba485;
+}
+
+/* 小螢幕避免紙片太擠 */
+@media (max-width: 520px) {
+  .budget-card {
+    margin: 32px 5px;
+    padding: 23px;
+  }
+
+  .feature-grid {
+    gap: 17px 12px;
+  }
+
+  .feature {
+    min-height: 145px;
+    padding: 19px 12px;
+  }
+}
+
+/* ===== 手寫風字體升級 ===== */
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "LXGW WenKai TC", cursive;
+}
+
+/* 大標題：更有日記手寫感 */
+.welcome h1,
+.section-heading h2,
+.budget-card h2 {
+  font-family: "LXGW WenKai TC", cursive;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+/* 英文標題 */
+.journal-brand,
+.small-text,
+.english-label,
+.journal-footer p {
+  font-family: "LXGW WenKai TC", cursive;
+  letter-spacing: 2px;
+}
+
+/* 內文保持舒服易讀 */
+.task h3,
+.task p,
+.feature h3,
+.feature p,
+.budget-title,
+.budget-note {
+  font-family: "LXGW WenKai TC", cursive;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* 手帳標籤 */
+.paper-label,
+.level {
+  font-family: "LXGW WenKai TC", cursive;
+  font-weight: 400;
+}
+
+/* ===== Pocket Buddy 記帳頁面 ===== */
+
+.record-page {
+  padding: 25px 18px 100px;
+  color: #594735;
+  animation: pageAppear 0.35s ease;
+}
+
+.record-page[hidden] {
+  display: none !important;
+}
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 頁面標題 */
+
+.record-header {
+  position: relative;
+  text-align: center;
+  padding: 25px 15px;
+  margin-bottom: 22px;
+  background: #f8f0df;
+  border: 1px solid #d8c5a9;
+  box-shadow: 3px 4px 0 #c7b393;
+  transform: rotate(-0.5deg);
+}
+
+.back-button {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border: none;
+  background: #e8dcc5;
+  color: #745b40;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.record-header p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #9c8060;
+}
+
+.record-header h1 {
+  margin: 18px 0 8px;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.record-header span {
+  font-size: 13px;
+  color: #92795e;
+}
+
+/* 收支統計 */
+
+.record-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  padding: 15px 8px;
+  text-align: center;
+  background: #f4ead8;
+  border: 1px solid #ddcbb0;
+  box-shadow: 2px 3px 0 #d4c1a4;
+}
+
+.summary-item p {
+  margin: 0;
+  font-size: 12px;
+  color: #907657;
+}
+
+.summary-item h2 {
+  margin: 10px 0 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.summary-item:nth-child(1) h2 {
+  color: #66815e;
+}
+
+.summary-item:nth-child(2) h2 {
+  color: #b47764;
+}
+
+.summary-item:nth-child(3) h2 {
+  color: #80684d;
+}
+
+/* 新增紀錄紙張 */
+
+.record-form {
+  padding: 23px 20px;
+  margin-bottom: 25px;
+  background: #fffaf0;
+  border: 1px solid #dfceb3;
+  box-shadow: 3px 4px 0 #d3c0a2;
+  position: relative;
+}
+
+.record-form h2,
+.record-list h2 {
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.record-form label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 14px;
+  color: #80694f;
+}
+
+.record-form input,
+.record-form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddcbb0;
+  border-radius: 3px;
+  background: #fffdf8;
+  color: #594735;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+/* 收入支出切換 */
+
+.record-type {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.record-type button {
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #d9c8ad;
+  background: #f3eadc;
+  color: #80694f;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.record-type button.active {
+  background: #d9c5a6;
+  color: #594735;
+  border: 1px solid #a98e69;
+}
+
+/* ===== 記帳儲存按鈕 ===== */
+
+#saveRecord {
+  width: 100%;
+  margin-top: 23px;
+  padding: 14px;
+
+  border: 1px solid #80694f;
+  background: #80694f;
+  color: #fffaf0;
+
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+
+  box-shadow: 3px 4px 0 #c9b394;
+  transition: all 0.15s ease;
+}
+
+/* 滑鼠移上去 */
+#saveRecord:hover {
+  background: #92795e;
+  box-shadow: 2px 3px 0 #c9b394;
+}
+
+/* 滑鼠按下去 */
+#saveRecord:active {
+  transform: translate(3px, 4px);
+  box-shadow: 0 0 0 #c9b394;
+}
+/* 紀錄清單 */
+
+.record-list {
+  padding: 22px 18px;
+  background: #f8f0df;
+  border: 1px solid #ddcbb0;
+  box-shadow: 3px 4px 0 #d3c0a2;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px dashed #cdbb9f;
+}
+
+.record-item p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #987f62;
+}
+
+.record-item strong {
+  white-space: nowrap;
+}
+
+.record-item .expense {
+  color: #b47764;
+}
+
+.record-item .income {
+  color: #66815e;
+}
+
+@media (max-width: 380px) {
+  .record-summary {
+    gap: 5px;
+  }
+
+  .summary-item {
+    padding: 12px 4px;
+  }
+
+  .summary-item h2 {
+    font-size: 14px;
+  }
+}
+
+/* ===== 刪除紀錄按鈕 ===== */
+
+.delete-record {
+  padding: 6px 10px;
+  border: 1px solid #d9b7a8;
+  background: #f5e4dc;
+  color: #a56f5e;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.delete-record:hover {
+  background: #ebd2c7;
+}
+
+/* ===== 編輯紀錄按鈕 ===== */
+
+.edit-record {
+  padding: 6px 10px;
+  border: 1px solid #c9c0a2;
+  background: #eee9d8;
+  color: #827354;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.edit-record:hover {
+  background: #e2dac1;
+}
+
+.record-form {
+  scroll-margin-top: 20px;
+}
+
+/* ===== 月份切換區 ===== */
+
+.month-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 12px 15px;
+  background: #eee2cb;
+  border: 1px dashed #b9a181;
+  box-shadow: 2px 3px 0 #d3c0a2;
+}
+
+.month-switcher h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  color: #72583d;
+}
+
+.month-switcher button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #c9b393;
+  background: #fffaf0;
+  color: #80694f;
+  font-size: 18px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.month-switcher button:hover {
+  background: #e3d3b8;
+}
+
+/* ===== 消費分類分析 ===== */
+
+.category-analysis {
+  margin: 25px 0;
+  padding: 22px 18px;
+  background: #f8f0df;
+  border: 1px solid #ddcbb0;
+  box-shadow: 3px 4px 0 #d3c0a2;
+}
+
+.category-analysis h2 {
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.analysis-total {
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #eee2cb;
+  border: 1px dashed #c6b08f;
+}
+
+.analysis-total p {
+  margin: 0;
+  font-size: 13px;
+  color: #92795e;
+}
+
+.analysis-total h3 {
+  margin: 8px 0 0;
+  font-size: 27px;
+  color: #80694f;
+  font-weight: 400;
+}
+
+.category-row {
+  margin: 16px 0;
+}
+
+.category-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.category-bar {
+  height: 10px;
+  background: #e9dfcd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.category-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* ===== Pocket Buddy 復古手帳月曆 ===== */
+
+.custom-calendar {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.calendar-toggle {
+  width: 100%;
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f0df;
+  border: 1px dashed #b9a181;
+  color: #80694f;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 #d3c0a2;
+}
+
+.calendar-toggle:hover {
+  background: #eee2cb;
+}
+
+.calendar-popup {
+  margin-top: 10px;
+  padding: 18px;
+  background-color: #f8f0df;
+  border: 1px solid #cbb795;
+  box-shadow: 4px 5px 0 #d3c0a2;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #c9b393;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  color: #72583d;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.calendar-header button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #c9b393;
+  background: #fffaf0;
+  color: #80694f;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 5px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 10px;
+  color: #a18465;
+  font-size: 13px;
+}
+
+.calendar-days button {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #72583d;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.calendar-days button:hover {
+  background: #eadcc4;
+}
+
+.calendar-days button.today {
+  border: 1px dashed #b98b70;
+}
+
+.calendar-days button.selected {
+  background: #a77c5d;
+  color: #fffaf0;
+  box-shadow: 0 2px 4px rgba(90, 60, 35, 0.2);
+}
+
+.calendar-days button:disabled {
+  cursor: default;
+}
+
+.calendar-days button:disabled:hover {
+  background: transparent;
+}
+
+.calendar-days button.empty {
+  cursor: default;
+}
+
+/* ===== Pocket Buddy 預算規劃頁面 ===== */
+
+.budget-page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 25px 20px 100px;
+  color: #72583d;
+}
+
+.budget-page[hidden] {
+  display: none;
+}
+
+.budget-content {
+  margin-top: 25px;
+}
+
+.budget-form {
+  padding: 22px 18px;
+  margin-bottom: 25px;
+  background: #f8f0df;
+  border: 1px solid #ddcbb0;
+  box-shadow: 3px 4px 0 #d3c0a2;
+}
+
+.budget-form h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 400;
+  color: #72583d;
+}
+
+.budget-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #92795e;
+  font-size: 14px;
+}
+
+.budget-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-bottom: 18px;
+  background: #fffaf0;
+  border: 1px solid #d5c2a3;
+  color: #72583d;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.budget-form input:focus {
+  border-color: #a77c5d;
+  box-shadow: 0 0 0 2px rgba(167, 124, 93, 0.12);
+}
+
+#saveBudget {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #a77c5d;
+  background: #a77c5d;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#saveBudget:hover {
+  background: #896448;
+}
+
+@media (max-width: 600px) {
+  .budget-page {
+    padding: 18px 14px 100px;
+  }
+
+  .budget-form {
+    padding: 18px 14px;
+  }
+}
+/* ===== 預算使用進度條 ===== */
+
+.budget-overview {
+  padding: 22px 18px;
+  margin-bottom: 45px;
+  background: #f8f0df;
+  border: 1px solid #ddcbb0;
+  box-shadow: 3px 4px 0 #d3c0a2;
+  color: #72583d;
+}
+
+.budget-overview h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.budget-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed #d5c2a3;
+}
+
+.budget-stat p {
+  margin: 0;
+  color: #92795e;
+}
+
+.budget-stat h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.budget-progress {
+  height: 12px;
+  margin-top: 22px;
+  overflow: hidden;
+  background: #e5d8c2;
+  border: 1px solid #d2bea0;
+  border-radius: 20px;
+}
+
+#budgetProgressBar {
+  width: 0;
+  height: 100%;
+  background: #a77c5d;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+#budgetProgressText {
+  margin: 12px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: #92795e;
+}
+/* ===== 復古手帳分類預算卡片 ===== */
+
+.category-budget {
+  margin-top: 40px;
+  padding: 22px 18px;
+  background: #f8f0df;
+  border: 1px solid #ddcbb0;
+  box-shadow: 3px 4px 0 #d3c0a2;
+}
+
+.category-budget h2 {
+  margin-bottom: 22px;
+  color: #72583d;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.category-budget-item {
+  position: relative;
+  margin-top: 15px;
+  padding: 18px;
+  background: #fffaf0;
+  border: 1px dashed #c9b393;
+  box-shadow: 2px 3px 0 #e5d8c2;
+}
+
+.category-budget-item h3 {
+  margin: 0 0 12px;
+  color: #72583d;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.category-budget-item p {
+  margin: 7px 0;
+  color: #92795e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.category-budget-item p:last-child {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #d5c2a3;
+  color: #896448;
+  font-size: 16px;
+  font-weight: 600;
+}
+/* ===== 分類預算進度條 ===== */
+
+.category-budget-progress {
+  width: 100%;
+  height: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+  background: #e5d8c2;
+  border: 1px solid #d2bea0;
+  border-radius: 20px;
+}
+
+.category-budget-progress-bar {
+  height: 100%;
+  width: 0;
+  background: #a77c5d;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+/* ===== 分類預算輸入框美化 ===== */
+
+.category-budget label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #92795e;
+  font-size: 14px;
+}
+
+/* 分類選單與金額輸入框 */
+.category-budget select,
+.category-budget input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+
+  background-color: #fffaf0;
+  border: 1px solid #d5c2a3;
+  border-radius: 3px;
+
+  color: #72583d;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+
+  box-shadow: 2px 3px 0 #e5d8c2;
+  transition: all 0.2s ease;
+}
+
+/* 點擊輸入框時 */
+.category-budget select:focus,
+.category-budget input:focus {
+  border-color: #a77c5d;
+  box-shadow: 0 0 0 3px rgba(167, 124, 93, 0.13);
+}
+
+/* 選單滑鼠效果 */
+.category-budget select {
+  cursor: pointer;
+}
+
+/* 輸入提示文字 */
+.category-budget input::placeholder {
+  color: #b8a58b;
+}
+/* ===== 分類預算儲存按鈕 ===== */
+
+#saveCategoryBudget {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 18px;
+
+  background: #a77c5d;
+  border: 1px solid #a77c5d;
+  border-radius: 3px;
+
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 15px;
+
+  cursor: pointer;
+  box-shadow: 2px 3px 0 #d3c0a2;
+  transition: all 0.2s ease;
+}
+
+#saveCategoryBudget:hover {
+  background: #896448;
+  box-shadow: 1px 2px 0 #d3c0a2;
+  transform: translateY(1px);
+}
+
+/* ===== 記帳儲存按鈕 ===== */
+
+#saveRecord {
+  width: 100%;
+  margin-top: 23px;
+  padding: 13px;
+
+  background: #80694f;
+  border: 1px solid #80694f;
+  border-radius: 3px;
+
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 16px;
+
+  cursor: pointer;
+  box-shadow: 2px 3px 0 #d3c0a2;
+  transition: all 0.2s ease;
+}
+
+#saveRecord:hover {
+  background: #896448;
+  box-shadow: 1px 2px 0 #d3c0a2;
+  transform: translateY(1px);
+}
+
+#saveRecord:active {
+  background: #896448;
+  box-shadow: 0 0 0 #d3c0a2;
+  transform: translateY(3px);
+}
+/* ===== 分類預算操作按鈕 ===== */
+
+.category-budget-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.category-budget-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 編輯按鈕 */
+.category-budget-edit {
+  background: #a77c5d;
+  border: 1px solid #a77c5d;
+  color: #fffaf0;
+  box-shadow: 2px 3px 0 #d3c0a2;
+}
+
+.category-budget-edit:hover {
+  background: #896448;
+  transform: translateY(1px);
+  box-shadow: 1px 2px 0 #d3c0a2;
+}
+
+.category-budget-edit:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #d3c0a2;
+}
+
+/* 刪除按鈕 */
+.category-budget-delete {
+  background: #f4e5dc;
+  border: 1px solid #bd8273;
+  color: #a45f50;
+  box-shadow: 2px 3px 0 #dfc3b5;
+}
+
+.category-budget-delete:hover {
+  background: #ecd4c9;
+  transform: translateY(1px);
+  box-shadow: 1px 2px 0 #dfc3b5;
+}
+
+.category-budget-delete:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #dfc3b5;
+}
+/* 熱量日記日期切換 */
+.calorie-date-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.calorie-date-switcher h3 {
+  margin: 0;
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.calorie-date-switcher button {
+  flex-shrink: 0;
+}
+/* 熱量日記日期切換 */
+.calorie-date-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 20px 0;
+  padding: 14px;
+  background: #f5eddf;
+  border: 1px dashed #b69b78;
+  border-radius: 8px;
+  box-shadow: 2px 3px 0 rgba(100, 75, 48, 0.12);
+}
+
+.calorie-date-switcher h3 {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: #6b5038;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.calorie-date-switcher button {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  background: #dfc9a9;
+  color: #654b34;
+  border: 1px solid #b69b78;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calorie-date-switcher button:hover {
+  background: #d2b994;
+  transform: translateY(-2px);
+}
+/* 熱量日期標題按鈕 */
+.calorie-date-label {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: #6b5038;
+  font-size: 16px;
+  font-weight: normal;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.calorie-date-label:hover {
+  color: #a47b50;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+}
+/* ===== 熱量日記手帳月曆 ===== */
+
+.calorie-calendar {
+  margin: 12px 0 24px;
+  padding: 18px;
+  background: #f5eddf;
+  border: 1px dashed #b69b78;
+  border-radius: 8px;
+  box-shadow: 3px 4px 0 rgba(100, 75, 48, 0.12);
+}
+
+.calorie-calendar[hidden] {
+  display: none;
+}
+
+.calorie-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.calorie-calendar-header h3 {
+  margin: 0;
+  color: #6b5038;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.calorie-calendar-header button {
+  width: 32px;
+  height: 32px;
+  background: #dfc9a9;
+  color: #654b34;
+  border: 1px solid #b69b78;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.calorie-calendar-weekdays,
+.calorie-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.calorie-calendar-weekdays {
+  margin-bottom: 10px;
+  color: #9b8061;
+  font-size: 13px;
+}
+
+.calorie-calendar-days button {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b5038;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.calorie-calendar-days button:hover {
+  background: #e5d3b8;
+}
+
+.calorie-calendar-days button.selected {
+  background: #a47b50;
+  color: #fffaf1;
+}
+
+.calorie-calendar-days button.today {
+  border: 1px dashed #a47b50;
+}
+
+.calorie-calendar-days button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+/* 有飲食紀錄的日期標記 */
+.calorie-calendar-days button.has-food-record {
+  position: relative;
+}
+
+.calorie-calendar-days button.has-food-record::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #a47b50;
+  border-radius: 50%;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 被選中的日期，圓點改成米白色 */
+.calorie-calendar-days button.has-food-record.selected::after {
+  background: #fffaf1;
+}
+
+.custom-food-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 20px auto;
+}
+
+/* ===== 已收藏食物按鈕 ===== */
+
+.custom-food-toggle {
+  width: 80%;
+  max-width: 320px;
+  margin: 20px auto;
+  padding: 13px 16px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  background: #f8f0df;
+  border: 1px dashed #b9a181;
+  border-radius: 6px;
+
+  color: #80694f;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+
+  box-shadow: 2px 3px 0 #d3c0a2;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* 按下時的下沉效果 */
+.custom-food-toggle:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* 飲食計畫－餐點推薦按鈕 */
+#recommendMeal {
+  display: block;
+  position: static;
+  margin: 20px auto;
+  border: none;
+  background: #e8dcc5;
+  color: #745b40;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 4px;
+  box-shadow: 2px 3px 0 #cbb99e;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#recommendMeal:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* ===== 飲食計畫輸入框統一樣式 ===== */
+
+#mealBudget,
+#mealPage input,
+#mealPage select,
+#mealPage textarea,
+.custom-food-form input,
+.custom-food-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 8px 0 16px;
+
+  background: #faf6ed;
+  border: 1px solid #cbb99e;
+  border-radius: 5px;
+
+  color: #745b40;
+  font-family: inherit;
+  font-size: 15px;
+
+  box-shadow: inset 1px 1px 3px rgba(120, 95, 65, 0.08);
+  outline: none;
+  transition: 0.2s ease;
+}
+
+/* 點擊輸入框時 */
+#mealPage input:focus,
+#mealPage select:focus,
+#mealPage textarea:focus {
+  border-color: #a98b68;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(185, 161, 129, 0.15);
+}
+
+/* 提示文字 */
+#mealPage input::placeholder,
+#mealPage textarea::placeholder {
+  color: #b5a58e;
+}
+
+/* 飲食計畫欄位標籤 */
+.meal-content label,
+.custom-food-form label {
+  display: block;
+  color: #80694f;
+  font-size: 15px;
+  margin: 12px 0 6px;
+  font-family: inherit;
+}
+
+/* 收藏食物按鈕 */
+#addCustomFood {
+  display: block;
+  margin: 12px auto 20px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 4px;
+  background: #e8dcc5;
+  color: #745b40;
+
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+
+  box-shadow: 2px 3px 0 #cbb99e;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* 按下時下沉 */
+#addCustomFood:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* 記帳－估算熱量按鈕 */
+#estimateCalories {
+  display: block;
+  position: static;
+  margin: 12px auto 20px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 4px;
+  background: #e8dcc5;
+  color: #745b40;
+
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+
+  box-shadow: 2px 3px 0 #cbb99e;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* 按下時下沉 */
+#estimateCalories:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* 熱量管理－每日目標輸入框 */
+#dailyCalorieGoal {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 8px 0 16px;
+
+  background: #faf6ed;
+  border: 1px solid #cbb99e;
+  border-radius: 5px;
+
+  color: #745b40;
+  font-family: inherit;
+  font-size: 15px;
+
+  box-shadow: inset 1px 1px 3px rgba(120, 95, 65, 0.08);
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#dailyCalorieGoal:focus {
+  border-color: #a98b68;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(185, 161, 129, 0.15);
+}
+
+#saveCalorieGoal {
+  display: block !important;
+  position: static !important;
+  margin: 12px auto 20px !important;
+  padding: 10px 18px !important;
+
+  border: none !important;
+  border-radius: 4px !important;
+  background: #e8dcc5 !important;
+  color: #745b40 !important;
+
+  font-family: inherit !important;
+  font-size: 13px !important;
+  cursor: pointer;
+
+  box-shadow: 2px 3px 0 #cbb99e !important;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#saveCalorieGoal:active {
+  transform: translate(2px, 3px);
+  box-shadow: none !important;
+}
+
+/* ===== 今日熱量總覽字體縮小 ===== */
+
+.calorie-stat h2 {
+  font-size: 17px;
+}
+
+.calorie-stat p {
+  font-size: 13px;
+}
+
+.calorie-stat h3 {
+  font-size: 19px;
+}
+
+.calorie-page h2 {
+  font-size: 18px;
+}
+
+/* 隱藏底部導覽列 */
+.bottom-nav {
+  display: none !important;
+}
+
+/* 隱藏今日小任務 */
+.task-section {
+  display: none !important;
+}
+
+/* 隱藏首頁預算進度條 */
+.budget-bar {
+  display: none !important;
+}
