@@ -55,8 +55,15 @@ body {
   position: relative;
   padding: 10px 12px 25px;
   border-bottom: 2px dashed #e9d9c5;
+  overflow: visible;
 }
 
+.language-toggle {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  margin-top: 10px;
+}
 .header-tape {
   position: absolute;
   width: 95px;
